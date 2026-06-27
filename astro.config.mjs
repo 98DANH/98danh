@@ -9,5 +9,10 @@ export default defineConfig({
             name: 'Unica One',
             cssVariable: '--unica'
         },
+        {
+            provider: fontProviders.google(),
+            name: 'Gantari',
+            cssVariable: '--text'
+        }
     ]
 });

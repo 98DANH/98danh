@@ -7,14 +7,123 @@ import Hero from "./../components/header/blocks/hero-index.astro";
 	Title="Home"
 	Description="Esta es mi pagina web donde muestro mis habilidades y proyectos"
 >
+	<div class="boot-screen" id="bootScreen">
+		<div class="boot-terminal">
+			<div class="boot-line" id="bootLine"></div>
+		</div>
+	</div>
+
 	<section class="hero" slot="header">
 		<Hero />
 	</section>
-	<main>Esto es un title</main>
+	<main id="mainContent">
+		<!-- Aqui irian los bloques de main -->
+	</main>
 </Base>
 
 <style>
+	:global(header > :not(.hero)),
+	:global(main),
+	:global(footer) {
+		transition: opacity 0.5s ease;
+	}
+
+	:global(body.booting) :global(header > :not(.hero)),
+	:global(body.booting) :global(main),
+	:global(body.booting) :global(footer) {
+		opacity: 0;
+		pointer-events: none;
+	}
+
 	.hero {
 		width: 100%;
+		margin-block-end: 3rem;
+	}
+
+	.boot-screen {
+		position: fixed;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background: var(--background-color);
+		z-index: 9999;
+		display: flex;
+		align-items: flex-start;
+		justify-content: flex-start;
+		padding: 2rem;
+		opacity: 1;
+		transition: opacity 0.4s ease;
+		pointer-events: all;
+	}
+
+	.boot-screen.fade-out {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	.boot-terminal {
+		font-family: "Courier New", monospace;
+		font-size: 1rem;
+		color: #00ff66;
+		text-shadow: 0 0 4px rgba(0, 255, 102, 0.8);
+		text-align: left;
+	}
+
+	.boot-line {
+		margin-bottom: 6px;
+		white-space: nowrap;
+	}
+
+	main {
+		width: 100%;
+		max-width: 1400px;
+		margin-inline: auto;
 	}
 </style>
+
+<script>
+	document.body.classList.add("booting");
+
+	const bootScreen = document.getElementById("bootScreen");
+	const bootLine = document.getElementById("bootLine");
+
+	const bootMessages = [
+		"~/: inicializando sistema...",
+		"~/: cargando módulos core...",
+		"~/: globe renderer [OK]",
+		"~/: terminal interface [OK]",
+		"~/: secuencia de arranque completa",
+	];
+
+	let lineIndex = 0;
+
+	const addLine = () => {
+		if (lineIndex < bootMessages.length) {
+			const p = document.createElement("div");
+			p.className = "boot-line";
+			p.textContent = bootMessages[lineIndex];
+			bootScreen?.querySelector(".boot-terminal")?.appendChild(p);
+			lineIndex++;
+			setTimeout(addLine, 400);
+		} else {
+			setTimeout(() => {
+				bootScreen?.classList.add("fade-out");
+			}, 500);
+
+			setTimeout(() => {
+				(window as any).startHeroAnimations?.();
+			}, 900);
+
+			setTimeout(() => {
+				bootScreen?.remove();
+			}, 1400);
+		}
+	};
+
+	addLine();
+
+	window.addEventListener("hero-animations-done", () => {
+		document.body.classList.remove("booting");
+	});
+</script>
