@@ -1,0 +1,16 @@
+---
+const { Title, Description } = Astro.props;
+import { Font } from "astro:assets";
+---
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dan | {Title}</title>
+    <meta name="description" content={Description} />
+    <meta name="author" content="Dan" />
+    <meta name="keywords" content="Dan, portfolio, web" />
+    <link rel="icon" href="/favicon.ico" />
+
+    <Font cssVariable="--unica" />
+</head>

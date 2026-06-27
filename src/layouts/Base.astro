@@ -1,0 +1,21 @@
+---
+const { Title, Description } = Astro.props;
+import Head from "../components/head/head.astro";
+import Footer from "../components/footer/footer.astro";
+import Header from "../components/header/header.astro";
+import "./../css/main.css";
+---
+
+<!doctype html>
+<html lang="es">
+    <Head Title={Title} Description={Description} />
+    <body>
+        <header>
+            <Header />
+            <slot name="header" />
+        </header>
+        <slot />
+        <Footer />
+    </body>
+</html>
+<style></style>

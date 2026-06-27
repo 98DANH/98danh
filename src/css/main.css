@@ -1,0 +1,50 @@
+* {
+    --background-color: #212121;
+    --accent-color: #E67514;
+    --text-color: #ececec;
+    --title-color: #06923E;
+    --secundary-color: #D3ECCD;
+    --color-primary-blue-vibrant: #014AAD;
+}
+
+html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+body {
+    overflow-x: hidden;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    min-height: 100dvh;
+    max-width: 100vw;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+ul,
+ol,
+li {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+p {
+    text-wrap: pretty;
+}
+
+a {
+    text-decoration: none;
+    color: var(--text-color);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    text-wrap: balance;
+}

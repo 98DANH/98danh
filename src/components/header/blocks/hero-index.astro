@@ -1,0 +1,646 @@
+---
+
+---
+
+<div class="hero-index">
+    <div class="globe-container">
+        <canvas id="hackerGlobe"></canvas>
+    </div>
+    <h2 data-value="Hola, Soy Danh" class="scramble-text">Hola, Soy Danh</h2>
+    <h1 data-value="Programador & Desarrollador Web"></h1>
+    <p
+        data-value="Soluciones a medida, creadas para impulsar ideas, optimizar procesos y construir presencia online de forma escalable, flexible y con inversiones accesibles."
+    >
+    </p>
+</div>
+
+<style>
+    .hero-index {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+
+        .globe-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: transparent;
+        }
+
+        #hackerGlobe {
+            width: 100%;
+            max-width: 300px;
+            aspect-ratio: 1/1;
+            cursor: grab;
+            background: transparent;
+            filter: drop-shadow(0 0 15px rgba(0, 255, 102, 0.45));
+        }
+
+        #hackerGlobe:active {
+            cursor: grabbing;
+        }
+
+        /* Floating HUD terminals */
+        .floating-terminal {
+            position: absolute;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.65rem;
+            color: #00ff66;
+            text-shadow: 0 0 4px rgba(0, 255, 102, 0.8);
+            border: 1px solid rgba(0, 255, 102, 0.25);
+            border-left: 3px solid #00ff66;
+            padding: 8px 10px;
+            pointer-events: none;
+            display: none;
+            white-space: nowrap;
+            z-index: 10;
+            background: rgba(15, 15, 15, 0.45);
+            backdrop-filter: blur(2px);
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            box-sizing: border-box;
+            min-width: 160px;
+            text-align: left;
+        }
+
+        .floating-terminal.visible {
+            display: block;
+        }
+
+        .floating-terminal .hud-log-line {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+
+        .floating-terminal .cursor {
+            font-weight: bold;
+            color: #00ff66;
+            margin-left: 2px;
+            animation: terminal-cursor-blink 0.8s infinite;
+        }
+
+        @keyframes terminal-cursor-blink {
+            0%,
+            100% {
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        .scramble-text {
+            margin-block: 0;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 2rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-align: center;
+            color: var(--title-color);
+        }
+        .scramble-char {
+            color: #00ff66;
+            text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+            font-weight: bold;
+        }
+        .active-char {
+            color: var(--title-color);
+            text-shadow:
+                0 0 8px #00ff66,
+                0 0 20px #00ff66;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-family: var(--unica);
+            text-transform: uppercase;
+            font-size: 1em;
+            font-weight: lighter;
+            color: var(--accent-color);
+            margin-block: 1px;
+            width: 100%;
+            text-align: center;
+        }
+        p {
+            font-family: var(--unica);
+            font-size: 1em;
+            color: var(--secondary-color);
+            text-align: center;
+            width: 95%;
+            margin-inline: auto;
+        }
+        .typewriter-cursor {
+            font-weight: bold;
+            color: inherit;
+            animation: terminal-cursor-blink 0.8s infinite;
+        }
+    }
+</style>
+
+<script>
+    // --- SCRAMBLE TEXT ANIMATION ---
+    const letters =
+        "日ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0123456789$#%@&*<>[]{}";
+
+    document.querySelectorAll(".scramble-text").forEach((element) => {
+        const target = element as HTMLElement;
+        const originalText = target.dataset.value || target.textContent || "";
+        let interval: number | null = null;
+
+        const scramble = () => {
+            let iteration = 0;
+            if (interval) clearInterval(interval);
+
+            target.classList.add("scrambling");
+
+            // Target duration: 1500ms
+            const duration = 1500;
+            const stepMs = 30;
+            const increment = originalText.length / (duration / stepMs);
+
+            interval = window.setInterval(() => {
+                target.innerHTML = originalText
+                    .split("")
+                    .map((char, index) => {
+                        if (index < Math.floor(iteration)) {
+                            return char;
+                        }
+
+                        const randomChar =
+                            char === " "
+                                ? " "
+                                : letters[
+                                      Math.floor(Math.random() * letters.length)
+                                  ];
+
+                        if (index === Math.floor(iteration)) {
+                            return `<span class="active-char">${randomChar}▋</span>`;
+                        }
+
+                        return `<span class="scramble-char">${randomChar}</span>`;
+                    })
+                    .join("");
+
+                if (iteration >= originalText.length) {
+                    if (interval) clearInterval(interval);
+                    target.classList.remove("scrambling");
+                    target.textContent = originalText;
+                }
+
+                iteration += increment;
+            }, stepMs);
+        };
+
+        scramble();
+        target.addEventListener("mouseenter", scramble);
+    });
+
+    // --- TYPEWRITER EFFECT ---
+    const typewriter = (element: HTMLElement, text: string, speed: number) => {
+        let i = 0;
+        element.innerHTML = '<span class="typewriter-cursor">\u258B</span>';
+
+        const interval = window.setInterval(() => {
+            if (i < text.length) {
+                element.innerHTML =
+                    text.substring(0, i + 1) +
+                    '<span class="typewriter-cursor">\u258B</span>';
+                i++;
+            } else {
+                clearInterval(interval);
+                element.textContent = text;
+            }
+        }, speed);
+    };
+
+    const h1 = document.querySelector(".hero-index h1") as HTMLElement;
+    const p = document.querySelector(".hero-index p") as HTMLElement;
+
+    if (h1) {
+        setTimeout(() => {
+            typewriter(h1, h1.dataset.value || "", 55);
+        }, 1000);
+    }
+
+    if (p) {
+        setTimeout(() => {
+            typewriter(p, p.dataset.value || "", 14);
+        }, 3000);
+    }
+
+    // --- 3D CANVAS GLOBE ANIMATION ---
+    const canvas = document.getElementById("hackerGlobe") as HTMLCanvasElement;
+    if (canvas) {
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+            // Set canvas resolution for High-DPI screens
+            const resizeCanvas = () => {
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = rect.width * window.devicePixelRatio;
+                canvas.height = rect.height * window.devicePixelRatio;
+                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+            };
+            resizeCanvas();
+            window.addEventListener("resize", resizeCanvas);
+
+            // Points configuration
+            interface Point3D {
+                x: number;
+                y: number;
+                z: number;
+                baseSize: number;
+                trail: { x2d: number; y2d: number; scale: number; z: number }[];
+            }
+
+            const points: Point3D[] = [];
+            const numPoints = 110;
+            const radius = 95;
+
+            // Generate uniform points on a sphere (Fibonacci lattice)
+            for (let i = 0; i < numPoints; i++) {
+                const offset = 2 / numPoints;
+                const increment = Math.PI * (3 - Math.sqrt(5));
+                const y = i * offset - 1 + offset / 2;
+                const r = Math.sqrt(1 - y * y);
+                const phi = i * increment;
+                const x = Math.cos(phi) * r;
+                const z = Math.sin(phi) * r;
+
+                points.push({
+                    x: x * radius,
+                    y: y * radius,
+                    z: z * radius,
+                    baseSize: Math.random() * 1.4 + 0.8,
+                    trail: [],
+                });
+            }
+
+            // Angles
+            let baseAngleX = 0;
+            let baseAngleY = 0;
+            let targetAngleX = 0;
+            let targetAngleY = 0;
+            let angleX = 0;
+            let angleY = 0;
+
+            // Mouse interactiveness
+            canvas.addEventListener("mousemove", (e) => {
+                const rect = canvas.getBoundingClientRect();
+                const cx = rect.width / 2;
+                const cy = rect.height / 2;
+                const x = e.clientX - rect.left - cx;
+                const y = e.clientY - rect.top - cy;
+
+                targetAngleX = (y / cy) * 0.015;
+                targetAngleY = (x / cx) * 0.015;
+            });
+
+            canvas.addEventListener("mouseleave", () => {
+                targetAngleX = 0;
+                targetAngleY = 0;
+            });
+
+            // Touch support for mobile devices
+            canvas.addEventListener(
+                "touchmove",
+                (e) => {
+                    if (e.touches.length > 0) {
+                        const rect = canvas.getBoundingClientRect();
+                        const cx = rect.width / 2;
+                        const cy = rect.height / 2;
+                        const x = e.touches[0].clientX - rect.left - cx;
+                        const y = e.touches[0].clientY - rect.top - cy;
+
+                        targetAngleX = (y / cy) * 0.015;
+                        targetAngleY = (x / cx) * 0.015;
+                    }
+                },
+                { passive: true },
+            );
+
+            canvas.addEventListener("touchend", () => {
+                targetAngleX = 0;
+                targetAngleY = 0;
+            });
+
+            // Animation Loop
+            const render = () => {
+                // Constant base rotation
+                baseAngleX += 0.001;
+                baseAngleY += 0.0025;
+
+                // Smooth interpolation for interactive tilt speed
+                angleX += (targetAngleX - angleX) * 0.08;
+                angleY += (targetAngleY - angleY) * 0.08;
+
+                const currentAngleX = baseAngleX + angleX;
+                const currentAngleY = baseAngleY + angleY;
+
+                // Clear canvas fully on each frame for transparent background
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const cx = canvas.width / (2 * window.devicePixelRatio);
+                const cy = canvas.height / (2 * window.devicePixelRatio);
+
+                const cosX = Math.cos(currentAngleX);
+                const sinX = Math.sin(currentAngleX);
+                const cosY = Math.cos(currentAngleY);
+                const sinY = Math.sin(currentAngleY);
+
+                // Rotate and project points
+                points.forEach((p) => {
+                    // Rotate around Y axis
+                    let x1 = p.x * cosY - p.z * sinY;
+                    let z1 = p.z * cosY + p.x * sinY;
+
+                    // Rotate around X axis
+                    let y2 = p.y * cosX - z1 * sinX;
+                    let z2 = z1 * cosX + p.y * sinX;
+
+                    // 3D to 2D projection
+                    const fov = 280;
+                    const scale = fov / (fov + z2);
+                    const x2d = cx + x1 * scale;
+                    const y2d = cy + y2 * scale;
+
+                    // Update trail history
+                    p.trail.push({ x2d, y2d, scale, z: z2 });
+                    if (p.trail.length > 3) {
+                        p.trail.shift();
+                    }
+                });
+
+                // Sort points by depth (from back to front) to render layers correctly
+                const sortedPoints = [...points].sort((a, b) => {
+                    const az =
+                        a.trail.length > 0 ? a.trail[a.trail.length - 1].z : 0;
+                    const bz =
+                        b.trail.length > 0 ? b.trail[b.trail.length - 1].z : 0;
+                    return bz - az;
+                });
+
+                // 1. Draw connecting web lines (only between close current projected coordinates)
+                ctx.lineWidth = 0.5;
+                for (let i = 0; i < sortedPoints.length; i++) {
+                    for (let j = i + 1; j < sortedPoints.length; j++) {
+                        const p1 = sortedPoints[i];
+                        const p2 = sortedPoints[j];
+
+                        if (p1.trail.length === 0 || p2.trail.length === 0)
+                            continue;
+
+                        const dx = p1.x - p2.x;
+                        const dy = p1.y - p2.y;
+                        const dz = p1.z - p2.z;
+                        const dist3d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+
+                        if (dist3d < 45) {
+                            const pt1 = p1.trail[p1.trail.length - 1];
+                            const pt2 = p2.trail[p2.trail.length - 1];
+                            const avgDepth = (pt1.z + pt2.z) / 2;
+                            const depthAlpha = (100 - avgDepth) / 200; // Closer = brighter
+                            const distAlpha = (45 - dist3d) / 45;
+                            const alpha = Math.max(
+                                0,
+                                Math.min(0.2, depthAlpha * distAlpha * 0.45),
+                            );
+
+                            ctx.strokeStyle = `rgba(0, 255, 102, ${alpha})`;
+                            ctx.beginPath();
+                            ctx.moveTo(pt1.x2d, pt1.y2d);
+                            ctx.lineTo(pt2.x2d, pt2.y2d);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                // 2. Draw circular HUD equator ring
+                ctx.strokeStyle = "rgba(0, 255, 102, 0.08)";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius * 1.05, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // 3. Draw particles with transparent motion trail
+                sortedPoints.forEach((p) => {
+                    if (p.trail.length === 0) return;
+
+                    // Draw historical trail points
+                    for (let i = 0; i < p.trail.length - 1; i++) {
+                        const pt = p.trail[i];
+                        const depthAlpha = (110 - pt.z) / 210;
+                        const alpha =
+                            Math.max(0.04, Math.min(0.7, depthAlpha)) *
+                            ((i + 1) / p.trail.length) *
+                            0.3;
+                        const size =
+                            p.baseSize * pt.scale * ((i + 1) / p.trail.length);
+
+                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha})`;
+                        ctx.beginPath();
+                        ctx.arc(pt.x2d, pt.y2d, size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Draw current active dot
+                    const pt = p.trail[p.trail.length - 1];
+                    const depthAlpha = (110 - pt.z) / 210;
+                    const alpha = Math.max(0.08, Math.min(0.9, depthAlpha));
+                    const size = p.baseSize * pt.scale;
+
+                    ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.8})`;
+                    ctx.beginPath();
+                    ctx.arc(pt.x2d, pt.y2d, size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Front-particle glowing aura
+                    if (pt.z < -30) {
+                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.15})`;
+                        ctx.beginPath();
+                        ctx.arc(pt.x2d, pt.y2d, size * 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                });
+
+                requestAnimationFrame(render);
+            };
+
+            render();
+        }
+    }
+
+    // --- FLOATING SELF-DESTRUCTING HUD TERMINALS ---
+    let waveIndex = 0;
+
+    const runWave = () => {
+        const container = document.querySelector(".globe-container");
+        if (!container) return;
+
+        // Force cleanup of any old visible consoles to prevent overlap clutter
+        const active = document.querySelectorAll(".floating-terminal");
+        active.forEach((el) => el.remove());
+
+        const positions = [
+            { css: "left: 4%; top: 12%;" },
+            { css: "left: 6%; top: 68%;" },
+            { css: "right: 4%; top: 18%;" },
+            { css: "right: 6%; top: 72%;" },
+        ];
+
+        const commands = [
+            [
+                "npm run build:prod",
+                "  [OK] Bundled in 45ms",
+                "  [OK] Service worker loaded",
+            ],
+            [
+                "git add .",
+                "git commit -m 'fix: UI'",
+                "git push origin main",
+                "  [SUCCESS] Pushed",
+            ],
+            [
+                "ping -t danh.dev",
+                "  64 bytes from 1.1.1.1: seq=1 t=12ms",
+                "  64 bytes from 1.1.1.1: seq=2 t=14ms",
+            ],
+            [
+                "ssh root@server-node91",
+                "  Connecting to node91...",
+                "  Connection established",
+            ],
+            [
+                "decrypt --sha256 sec_key",
+                "  Searching dictionary...",
+                "  Key match found!",
+            ],
+            [
+                "port_check -a",
+                "  Port 80: OPEN",
+                "  Port 443: OPEN",
+                "  Port 22: CLOSED",
+            ],
+            [
+                "curl -I https://danh.dev",
+                "  [200 OK] html payload",
+                "  Assets parsed successfully",
+            ],
+        ];
+
+        const pickCommand = () =>
+            commands[Math.floor(Math.random() * commands.length)];
+
+        const createConsole = (
+            posCss: string,
+            cmdLines: string[],
+            delay = 0,
+            offsetPercent = 0,
+        ) => {
+            setTimeout(() => {
+                const div = document.createElement("div");
+                div.className = "floating-terminal";
+
+                // Apply cascading offsets for stacking wave
+                let finalCss = posCss;
+                if (offsetPercent > 0) {
+                    if (posCss.includes("left:")) {
+                        const lMatch = posCss.match(/left:\s*(\d+)%/);
+                        const tMatch = posCss.match(/top:\s*(\d+)%/);
+                        if (lMatch && tMatch) {
+                            const l = parseInt(lMatch[1]) + offsetPercent;
+                            const t = parseInt(tMatch[1]) + offsetPercent;
+                            finalCss = `left: ${l}%; top: ${t}%;`;
+                        }
+                    } else if (posCss.includes("right:")) {
+                        const rMatch = posCss.match(/right:\s*(\d+)%/);
+                        const tMatch = posCss.match(/top:\s*(\d+)%/);
+                        if (rMatch && tMatch) {
+                            const r = parseInt(rMatch[1]) + offsetPercent;
+                            const t = parseInt(tMatch[1]) + offsetPercent;
+                            finalCss = `right: ${r}%; top: ${t}%;`;
+                        }
+                    }
+                }
+
+                div.style.cssText = finalCss;
+                container.appendChild(div);
+
+                // Instantly visible without transition delay
+                div.classList.add("visible");
+
+                // Execute lines one by one
+                let lineIdx = 0;
+                let currentLineEl: HTMLElement | null = null;
+
+                const printLine = () => {
+                    // Remove cursor from previous line
+                    if (currentLineEl) {
+                        const prevCursor =
+                            currentLineEl.querySelector(".cursor");
+                        if (prevCursor) prevCursor.remove();
+                    }
+
+                    if (lineIdx < cmdLines.length) {
+                        const line = document.createElement("div");
+                        line.className = "hud-log-line";
+
+                        const isFirst = lineIdx === 0;
+                        const text = (isFirst ? "> " : "") + cmdLines[lineIdx];
+                        line.innerHTML = `<span class="line-text">${text}</span><span class="cursor">▋</span>`;
+                        div.appendChild(line);
+
+                        currentLineEl = line;
+                        lineIdx++;
+
+                        // Typewriter style fast delay (120ms to 280ms per output line)
+                        setTimeout(printLine, Math.random() * 160 + 120);
+                    } else {
+                        // Close prompt instantly after 1.5 seconds of finishing execution
+                        setTimeout(() => {
+                            div.remove();
+                        }, 1500);
+                    }
+                };
+
+                printLine();
+            }, delay);
+        };
+
+        const mode = waveIndex % 3;
+        waveIndex++;
+
+        if (mode === 0) {
+            // Wave 0: Single console in random corner
+            const pos = positions[Math.floor(Math.random() * positions.length)];
+            createConsole(pos.css, pickCommand());
+        } else if (mode === 1) {
+            // Wave 1: Double consoles in opposite corners
+            const isTLBR = Math.random() > 0.5;
+            const pos1 = isTLBR ? positions[0] : positions[2];
+            const pos2 = isTLBR ? positions[3] : positions[1];
+            createConsole(pos1.css, pickCommand());
+            createConsole(pos2.css, pickCommand(), 250); // slight time delay
+        } else if (mode === 2) {
+            // Wave 2: Overlapping cascade stack (2 consoles stacked in a single corner)
+            const cornerIdx = Math.floor(Math.random() * positions.length);
+            const pos = positions[cornerIdx];
+            createConsole(pos.css, pickCommand(), 0, 0);
+            createConsole(pos.css, pickCommand(), 350, 4); // 350ms delay, offset shift 4%
+        }
+    };
+
+    // Cycle through waves periodically
+    setInterval(runWave, 4200);
+    // Spawn first wave shortly after load
+    setTimeout(runWave, 1000);
+</script>

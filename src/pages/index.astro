@@ -1,17 +1,20 @@
 ---
-
+import Base from "./../layouts/Base.astro";
+import Hero from "./../components/header/blocks/hero-index.astro";
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+	Title="Home"
+	Description="Esta es mi pagina web donde muestro mis habilidades y proyectos"
+>
+	<section class="hero" slot="header">
+		<Hero />
+	</section>
+	<main>Esto es un title</main>
+</Base>
+
+<style>
+	.hero {
+		width: 100%;
+	}
+</style>
