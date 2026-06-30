@@ -1,43 +1,56 @@
-# Astro Starter Kit: Minimal
+<div align="center">
 
-```sh
-bun create astro@latest -- --template minimal
+# Daniel Alejandro Heredia
+
+**Desarrollador Full-Stack · Líder de Proyectos · Técnico Electromecánico**
+
+*San Ramón de la Nueva Orán, Salta, Argentina*
+
+[![Portfolio](https://img.shields.io/badge/Portafolio-98danh.github.io-orange?style=flat-square&logo=astro)](https://98danh.github.io)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-danh98-0077B5?style=flat-square&logo=linkedin)](https://linkedin.com/in/danh98)
+[![Email](https://img.shields.io/badge/Email-98.danh@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:98.danh@gmail.com)
+
+</div>
+
+---
+
+Combino desarrollo de software con ejecución en campo. Construyo productos reales de principio a fin — desde la arquitectura del sistema hasta la negociación con proveedores y la entrega final.
+
+---
+
+## Lo que construyo
+
+**[zentas.run](https://zentas.run)** — Plataforma de gestión de eventos deportivos que desarrollé y opero como Director de Proyecto. Inscripciones online, pasarela de pagos integrada, logística para ~200 participantes por evento.
+
+---
+
+## Stack
+
+```
+Astro · HTML · CSS · JavaScript · C · Arduino · Linux · Bash · AutoCAD
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+---
 
-## 🚀 Project Structure
+## Background
 
-Inside of your Astro project, you'll see the following folders and files:
+- 🏗️ **Proyectos técnicos** — Instalaciones eléctricas, estructuras metálicas, automatización de portones
+- 🎽 **Gestión de eventos** — Coordinación con municipios, sponsors y proveedores
+- 🐧 **Linux** — 10 años de uso continuo, administración de sistemas
+- 📖 **Formación** — Técnico Electromecánico · Biomedicina (UFIDET) · Autodidacta en software
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+---
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## En este repositorio
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Este portafolio es mi carta de presentación. Construido con **Astro**, diseñado desde cero, sin templates.
 
-Any static assets, like images, can be placed in the `public/` directory.
+> *"Hago las cosas, no solo las planeo."*
 
-## 🧞 Commands
+---
 
-All commands are run from the root of the project, from a terminal:
+<div align="center">
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+[![Blog](https://img.shields.io/badge/Blog-dan98.netlify.app-black?style=flat-square)](https://dan98.netlify.app)
 
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+</div>
