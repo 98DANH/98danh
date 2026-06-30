@@ -1,0 +1,143 @@
+---
+import Panel from "./blocks/panels.astro";
+---
+
+<Panel id="panel-proyectos" title="Proyectos">
+    <div class="projects-flex">
+        <div class="project-card">
+            <div class="project-card__image"></div>
+            <div class="project-card__content">
+                <h3 class="project-card__title">Portafolio Personal</h3>
+                <p class="project-card__desc">Sitio web personal con animaciones 3D, efecto terminal y diseño responsive.</p>
+                <div class="project-card__tags">
+                    <span class="tag">Astro</span>
+                    <span class="tag">TypeScript</span>
+                    <span class="tag">Canvas</span>
+                </div>
+                <div class="project-card__links">
+                    <a href="#" class="project-link">GitHub →</a>
+                    <a href="#" class="project-link">Demo →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-card__image"></div>
+            <div class="project-card__content">
+                <h3 class="project-card__title">Dashboard Admin</h3>
+                <p class="project-card__desc">Panel de administración con gráficos en tiempo real y gestión de usuarios.</p>
+                <div class="project-card__tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">MongoDB</span>
+                </div>
+                <div class="project-card__links">
+                    <a href="#" class="project-link">GitHub →</a>
+                    <a href="#" class="project-link">Demo →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-card__image"></div>
+            <div class="project-card__content">
+                <h3 class="project-card__title">API Rest Segura</h3>
+                <p class="project-card__desc">API con autenticación JWT, rate limiting y documentación Swagger.</p>
+                <div class="project-card__tags">
+                    <span class="tag">Express</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Docker</span>
+                </div>
+                <div class="project-card__links">
+                    <a href="#" class="project-link">GitHub →</a>
+                    <a href="#" class="project-link">Docs →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</Panel>
+
+<style>
+    .projects-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .project-card {
+        flex: 1 1 300px;
+        max-width: 100%;
+        background: rgba(0, 255, 102, 0.03);
+        border: 1px solid rgba(0, 255, 102, 0.12);
+        border-radius: 6px;
+        overflow: hidden;
+        transition:
+            border-color 0.3s ease,
+            box-shadow 0.3s ease;
+    }
+
+    .project-card:hover {
+        border-color: rgba(0, 255, 102, 0.3);
+        box-shadow: 0 4px 20px rgba(0, 255, 102, 0.08);
+    }
+
+    .project-card__image {
+        width: 100%;
+        height: 160px;
+        background: rgba(0, 255, 102, 0.06);
+        border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+    }
+
+    .project-card__content {
+        padding: 16px;
+    }
+
+    .project-card__title {
+        font-family: "Courier New", monospace;
+        font-size: 1rem;
+        color: var(--title-color);
+        margin: 0 0 8px 0;
+    }
+
+    .project-card__desc {
+        font-family: var(--text);
+        font-size: 0.9em;
+        color: var(--secondary-color);
+        margin: 0 0 12px 0;
+        line-height: 1.5;
+    }
+
+    .project-card__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .tag {
+        font-family: "Courier New", monospace;
+        font-size: 0.7rem;
+        color: #00ff66;
+        background: rgba(0, 255, 102, 0.08);
+        border: 1px solid rgba(0, 255, 102, 0.2);
+        padding: 2px 8px;
+        border-radius: 3px;
+    }
+
+    .project-card__links {
+        display: flex;
+        gap: 12px;
+    }
+
+    .project-link {
+        font-family: "Courier New", monospace;
+        font-size: 0.8rem;
+        color: var(--accent-color);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .project-link:hover {
+        color: #00ff66;
+    }
+</style>

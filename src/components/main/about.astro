@@ -1,0 +1,146 @@
+---
+import Panel from "./blocks/panels.astro";
+---
+
+<Panel id="panel-about" title="Sobre mí">
+    <div class="about-flex">
+        <div class="about-bio">
+            <div class="about-avatar"></div>
+            <h3 class="about-name">Danh</h3>
+            <p class="about-role">Programador & Desarrollador Web</p>
+            <p class="about-desc">
+                Apasionado por crear soluciones web escalables y funcionales.
+                Me especializo en frontend moderno y arquitecturas limpias,
+                siempre buscando combinar estética con rendimiento.
+            </p>
+        </div>
+        <div class="about-skills">
+            <h3 class="skills-title">Habilidades</h3>
+            <div class="skills-flex">
+                <div class="skill-item">
+                    <span class="skill-name">JavaScript</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">TypeScript</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Astro</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">React</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">Node.js</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <span class="skill-name">CSS / Tailwind</span>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</Panel>
+
+<style>
+    .about-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 32px;
+    }
+
+    .about-bio {
+        flex: 1 1 280px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .about-avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: rgba(0, 255, 102, 0.08);
+        border: 2px solid rgba(0, 255, 102, 0.25);
+        margin-bottom: 16px;
+    }
+
+    .about-name {
+        font-family: "Courier New", monospace;
+        font-size: 1.5rem;
+        color: var(--title-color);
+        margin: 0 0 4px 0;
+    }
+
+    .about-role {
+        font-family: var(--unica);
+        font-size: 0.9em;
+        color: var(--accent-color);
+        margin: 0 0 16px 0;
+    }
+
+    .about-desc {
+        font-family: var(--text);
+        font-size: 0.95em;
+        color: var(--secondary-color);
+        line-height: 1.6;
+        margin: 0;
+        max-width: 360px;
+    }
+
+    .about-skills {
+        flex: 1 1 280px;
+    }
+
+    .skills-title {
+        font-family: "Courier New", monospace;
+        font-size: 1rem;
+        color: var(--title-color);
+        margin: 0 0 16px 0;
+    }
+
+    .skills-flex {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .skill-item {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .skill-name {
+        font-family: "Courier New", monospace;
+        font-size: 0.8rem;
+        color: var(--secondary-color);
+    }
+
+    .skill-bar {
+        width: 100%;
+        height: 6px;
+        background: rgba(0, 255, 102, 0.08);
+        border-radius: 3px;
+        overflow: hidden;
+    }
+
+    .skill-fill {
+        height: 100%;
+        background: linear-gradient(90deg, rgba(0, 255, 102, 0.6), #00ff66);
+        border-radius: 3px;
+        transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @media (max-width: 768px) {
+        .about-flex {
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+</style>
