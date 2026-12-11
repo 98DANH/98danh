@@ -5,14 +5,36 @@
 <div class="hero-index">
     <div class="hero-content" id="heroContent">
         <div class="hero-text">
-            <h2 data-value="Hola, Soy Danh" class="scramble-text"></h2>
-            <h1 data-value="Programador & Desarrollador Web"></h1>
+            <div class="hero-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span class="status-text">ONLINE · San Ramón de la Nueva Orán</span>
+                <span class="status-handle">@98danh</span>
+            </div>
+            <h2 data-value="Hola, Soy Dany Heredia" class="scramble-text" title="Click o hover para re-escanear">
+                Hola, Soy Dany Heredia
+            </h2>
+            <h1 data-value="Project Management & Programador Web">
+                Project Management &amp; Programador Web
+            </h1>
             <p
-                data-value="Soluciones a medida, creadas para impulsar ideas, optimizar procesos y construir presencia online de forma escalable, flexible y con inversiones accesibles."
+                data-value="Una agenda, un poco de conocimiento y muchos proyectos por hacer. Soluciones a medida para impulsar ideas y optimizar procesos."
             >
+                Una agenda, un poco de conocimiento y muchos proyectos por hacer. Soluciones a medida para impulsar ideas y optimizar procesos.
             </p>
+            <div class="hero-actions" id="heroActions">
+                <button type="button" class="hero-btn hero-btn--primary" data-panel="panel-proyectos">
+                    <span class="hero-btn__prompt">&gt;_</span> Ver Proyectos
+                </button>
+                <button type="button" class="hero-btn" data-panel="panel-about">
+                    Sobre mí
+                </button>
+                <button type="button" class="hero-btn" data-panel="panel-contacto">
+                    Contacto
+                </button>
+            </div>
         </div>
         <div class="globe-container">
+            <div class="globe-reticle" aria-hidden="true"></div>
             <canvas id="hackerGlobe"></canvas>
         </div>
     </div>
@@ -22,251 +44,363 @@
     .hero-index {
         width: 100%;
         max-width: 1400px;
+        min-height: calc(100dvh - 110px);
         margin: 0 auto;
+        padding: 1.5rem 1.25rem 5rem;
         display: flex;
         justify-content: center;
         align-items: center;
         flex-direction: column;
         position: relative;
+    }
 
-        .hero-content {
-            display: flex;
-            flex-direction: column-reverse;
-            align-items: center;
-            width: 100%;
+    .hero-content {
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 1.5rem;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(8px);
+        transition:
+            opacity 0.55s ease,
+            transform 0.55s ease;
+    }
+
+    .hero-content.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        width: 100%;
+        max-width: 680px;
+    }
+
+    .hero-status {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        padding: 5px 12px;
+        margin-bottom: 1rem;
+        border-radius: 999px;
+        background: rgba(0, 255, 102, 0.06);
+        border: 1px solid rgba(0, 255, 102, 0.22);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--secondary-color);
+        letter-spacing: 0.02em;
+    }
+
+    .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--terminal-green);
+        box-shadow: 0 0 8px var(--terminal-green);
+        animation: pulse-dot 2s infinite;
+    }
+
+    .status-handle {
+        color: var(--accent-color);
+        border-left: 1px solid rgba(0, 255, 102, 0.2);
+        padding-left: 8px;
+    }
+
+    @keyframes pulse-dot {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.45;
+            transform: scale(0.85);
+        }
+    }
+
+    .scramble-text {
+        margin-block: 0;
+        font-family: var(--font-mono);
+        font-size: clamp(1.65rem, 4.5vw, 3.1rem);
+        min-height: 1.3em;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+        cursor: pointer;
+        text-align: center;
+        color: var(--terminal-green);
+        text-shadow: 0 0 18px rgba(0, 255, 102, 0.22);
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+    }
+
+    :global(.scramble-char) {
+        color: #00ff66;
+        text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+        font-weight: bold;
+    }
+
+    :global(.active-char) {
+        color: var(--title-color);
+        text-shadow:
+            0 0 8px #00ff66,
+            0 0 20px #00ff66;
+        font-weight: bold;
+    }
+
+    h1 {
+        font-family: var(--unica);
+        text-transform: uppercase;
+        font-size: clamp(1.05rem, 2.4vw, 1.65rem);
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        color: var(--accent-color);
+        margin: 0.65rem 0 0.85rem;
+        width: 100%;
+        min-height: 1.4em;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    p {
+        font-family: var(--text);
+        font-size: clamp(1rem, 1.8vw, 1.25rem);
+        line-height: 1.6;
+        color: var(--secondary-color);
+        text-align: center;
+        width: 100%;
+        max-width: 58ch;
+        min-height: 3.2em;
+        margin: 0;
+    }
+
+    .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 1.5rem;
+        opacity: 0;
+        transform: translateY(6px);
+        transition:
+            opacity 0.45s ease,
+            transform 0.45s ease;
+    }
+
+    .hero-actions.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hero-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 16px;
+        border-radius: 6px;
+        border: 1px solid rgba(0, 255, 102, 0.25);
+        background: rgba(0, 255, 102, 0.05);
+        color: var(--secondary-color);
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            color 0.2s ease,
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .hero-btn:hover {
+        background: rgba(0, 255, 102, 0.12);
+        border-color: rgba(0, 255, 102, 0.55);
+        color: var(--terminal-green);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 255, 102, 0.12);
+    }
+
+    .hero-btn--primary {
+        background: rgba(230, 117, 20, 0.14);
+        border-color: rgba(230, 117, 20, 0.5);
+        color: #ffd8b5;
+    }
+
+    .hero-btn--primary:hover {
+        background: rgba(230, 117, 20, 0.24);
+        border-color: var(--accent-color);
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(230, 117, 20, 0.22);
+    }
+
+    .hero-btn__prompt {
+        color: var(--accent-color);
+        font-weight: 700;
+    }
+
+    .globe-container {
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 1 / 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: transparent;
+    }
+
+    .globe-reticle {
+        position: absolute;
+        inset: 8%;
+        border-radius: 50%;
+        border: 1px dashed rgba(0, 255, 102, 0.14);
+        pointer-events: none;
+        animation: spin-slow 45s linear infinite;
+    }
+
+    @keyframes spin-slow {
+        from {
+            transform: rotate(0deg);
+        }
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+    #hackerGlobe {
+        width: 100%;
+        height: 100%;
+        cursor: grab;
+        background: transparent;
+        filter: drop-shadow(0 0 18px rgba(0, 255, 102, 0.35));
+        opacity: 0;
+        transition: opacity 0.8s ease;
+    }
+
+    #hackerGlobe:active {
+        cursor: grabbing;
+    }
+
+    /* Floating HUD terminals */
+    :global(.floating-terminal) {
+        position: absolute;
+        font-family: var(--font-mono);
+        font-size: 0.65rem;
+        color: #00ff66;
+        text-shadow: 0 0 4px rgba(0, 255, 102, 0.8);
+        border: 1px solid rgba(0, 255, 102, 0.28);
+        border-left: 3px solid #00ff66;
+        padding: 7px 10px;
+        pointer-events: none;
+        display: none;
+        white-space: nowrap;
+        z-index: 10;
+        background: rgba(12, 16, 14, 0.72);
+        backdrop-filter: blur(4px);
+        border-radius: 4px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+        box-sizing: border-box;
+        min-width: 150px;
+        text-align: left;
+    }
+
+    :global(.floating-terminal.visible) {
+        display: block;
+    }
+
+    :global(.floating-terminal .hud-log-line) {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 2px;
+    }
+
+    :global(.floating-terminal .cursor),
+    :global(.typewriter-cursor) {
+        font-weight: bold;
+        color: #00ff66;
+        margin-left: 2px;
+        animation: terminal-cursor-blink 0.8s infinite;
+    }
+
+    @keyframes terminal-cursor-blink {
+        0%, 100% {
             opacity: 0;
-            transition: opacity 0.5s ease;
+        }
+        50% {
+            opacity: 1;
+        }
+    }
+
+    /* Tablet & Desktop */
+    @media (min-width: 768px) {
+        .hero-index {
+            padding: 2rem 2.5rem 6rem;
         }
 
-        .hero-content.visible {
-            opacity: 1;
+        .hero-content {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2.5rem;
         }
 
         .hero-text {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            width: 100%;
+            align-items: flex-start;
+            text-align: left;
+            flex: 1;
         }
 
-        .globe-container {
-            position: relative;
-            width: 100%;
-            max-width: 500px;
-            height: 250px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: transparent;
+        .hero-status {
+            justify-content: flex-start;
         }
 
-        #hackerGlobe {
-            width: 100%;
-            max-width: 300px;
-            aspect-ratio: 1/1;
-            cursor: grab;
-            background: transparent;
-            filter: drop-shadow(0 0 15px rgba(0, 255, 102, 0.45));
-            opacity: 0;
-            transition: opacity 0.8s ease;
-        }
-
-        #hackerGlobe:active {
-            cursor: grabbing;
-        }
-
-        /* Floating HUD terminals */
-        .floating-terminal {
-            position: absolute;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 0.65rem;
-            color: #00ff66;
-            text-shadow: 0 0 4px rgba(0, 255, 102, 0.8);
-            border: 1px solid rgba(0, 255, 102, 0.25);
-            border-left: 3px solid #00ff66;
-            padding: 8px 10px;
-            pointer-events: none;
-            display: none;
-            white-space: nowrap;
-            z-index: 10;
-            background: rgba(15, 15, 15, 0.45);
-            backdrop-filter: blur(2px);
-            border-radius: 4px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
-            box-sizing: border-box;
-            min-width: 160px;
+        .scramble-text {
+            justify-content: flex-start;
             text-align: left;
         }
 
-        .floating-terminal.visible {
-            display: block;
-        }
-
-        .floating-terminal .hud-log-line {
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            margin-bottom: 2px;
-        }
-
-        .floating-terminal .cursor {
-            font-weight: bold;
-            color: #00ff66;
-            margin-left: 2px;
-            animation: terminal-cursor-blink 0.8s infinite;
-        }
-
-        @keyframes terminal-cursor-blink {
-            0%,
-            100% {
-                opacity: 0;
-            }
-            50% {
-                opacity: 1;
-            }
-        }
-        .scramble-text {
-            margin-block: 0;
-            font-family: "Courier New", Courier, monospace;
-            font-size: 2rem;
-            height: 2.5rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            text-align: center;
-            color: var(--title-color);
-        }
-        .scramble-char {
-            color: #00ff66;
-            text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
-            font-weight: bold;
-        }
-        .active-char {
-            color: var(--title-color);
-            text-shadow:
-                0 0 8px #00ff66,
-                0 0 20px #00ff66;
-            font-weight: bold;
-        }
-
         h1 {
-            font-family: var(--unica);
-            text-transform: uppercase;
-            font-size: 1em;
-            font-weight: lighter;
-            color: var(--accent-color);
-            margin-block: 1px;
-            width: 100%;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            text-align: left;
+            justify-content: flex-start;
         }
+
         p {
-            font-family: var(--text);
-            font-size: 1.2em;
-            color: var(--secondary-color);
-            text-align: center;
-            width: 90%;
-            margin-block: 5px;
-            margin-inline: auto;
-        }
-        .typewriter-cursor {
-            font-weight: bold;
-            color: inherit;
-            animation: terminal-cursor-blink 0.8s infinite;
+            text-align: left;
+            margin-inline: 0;
         }
 
-        /* Tablet */
-        @media (min-width: 768px) {
-            .hero-content {
-                flex-direction: row-reverse;
-                justify-content: center;
-                align-items: center;
-                gap: 10px;
-                width: 95%;
-                margin-inline: auto;
-                margin-block-start: 4rem;
-                height: 50%;
-            }
-
-            .hero-text {
-                align-items: flex-start;
-                text-align: left;
-                flex: 1;
-            }
-
-            .scramble-text {
-                justify-content: flex-start;
-                text-align: left;
-                font-size: 2.5rem;
-                height: 4rem;
-            }
-
-            h1 {
-                text-align: left;
-                justify-content: start;
-                font-size: 1.2em;
-            }
-
-            p {
-                text-align: left;
-                margin-inline: 0;
-                font-size: 1.4em;
-            }
-
-            .globe-container {
-                width: 40%;
-                max-width: 450px;
-                aspect-ratio: 1/1;
-                height: auto;
-                flex-shrink: 0;
-            }
-
-            #hackerGlobe {
-                width: 100%;
-                max-width: 100%;
-            }
+        .hero-actions {
+            justify-content: flex-start;
         }
 
-        /* Desktop */
-        @media (min-width: 1024px) {
-            .hero-content {
-                gap: 2rem;
-                margin-block-start: 5rem;
-            }
+        .globe-container {
+            width: 42%;
+            max-width: 480px;
+            flex-shrink: 0;
+        }
+    }
 
-            .scramble-text {
-                font-size: 3.5rem;
-                height: 5rem;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            p {
-                font-size: 2.1em;
-            }
-
-            .globe-container {
-                width: 45%;
-                max-width: 550px;
-            }
-
-            #hackerGlobe {
-                width: 100%;
-                max-width: 100%;
-            }
+    @media (min-width: 1100px) {
+        .globe-container {
+            width: 44%;
+            max-width: 540px;
         }
     }
 </style>
 
 <script>
     // --- TYPEWRITER EFFECT ---
-    const typewriter = (element: HTMLElement, text: string, speed: number) => {
+    const typewriter = (element: HTMLElement, text: string, speed: number, onDone?: () => void) => {
         let i = 0;
         element.innerHTML = '<span class="typewriter-cursor">\u258B</span>';
 
@@ -279,6 +413,7 @@
             } else {
                 clearInterval(interval);
                 element.textContent = text;
+                onDone?.();
             }
         }, speed);
     };
@@ -287,17 +422,14 @@
     const letters =
         "日ﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘｱﾎﾏｹﾒｴｶｷﾑﾕﾗｾﾈｽﾀﾇﾍｦｲｸｺｿﾁﾄﾉﾌﾔﾖﾙﾚﾛﾝ0123456789$#%@&*<>[]{}";
 
-    const scrambleH2 = () => {
-        const target = document.querySelector(
-            ".hero-index .scramble-text",
-        ) as HTMLElement;
-        if (!target) return;
+    const runScramble = (target: HTMLElement, duration = 1100) => {
         const originalText = target.dataset.value || target.textContent || "";
         let iteration = 0;
-
-        const duration = 1500;
-        const stepMs = 30;
+        const stepMs = 28;
         const increment = originalText.length / (duration / stepMs);
+
+        const existing = Number(target.dataset.scrambleInterval || 0);
+        if (existing) clearInterval(existing);
 
         const interval = window.setInterval(() => {
             target.innerHTML = originalText
@@ -325,98 +457,78 @@
             if (iteration >= originalText.length) {
                 clearInterval(interval);
                 target.textContent = originalText;
+                delete target.dataset.scrambleInterval;
             }
 
             iteration += increment;
         }, stepMs);
+
+        target.dataset.scrambleInterval = String(interval);
     };
 
-    // Re-attach scramble on hover
     document
         .querySelectorAll(".hero-index .scramble-text")
         .forEach((element) => {
             const target = element as HTMLElement;
-            target.addEventListener("mouseenter", () => {
-                const originalText =
-                    target.dataset.value || target.textContent || "";
-                let iteration = 0;
-                let interval: number | null = null;
-
-                if (interval) clearInterval(interval);
-                interval = window.setInterval(() => {
-                    target.innerHTML = originalText
-                        .split("")
-                        .map((char, index) => {
-                            if (index < Math.floor(iteration)) return char;
-                            const randomChar =
-                                char === " "
-                                    ? " "
-                                    : letters[
-                                          Math.floor(
-                                              Math.random() * letters.length,
-                                          )
-                                      ];
-                            if (index === Math.floor(iteration)) {
-                                return `<span class="active-char">${randomChar}\u258B</span>`;
-                            }
-                            return `<span class="scramble-char">${randomChar}</span>`;
-                        })
-                        .join("");
-                    if (iteration >= originalText.length) {
-                        if (interval) clearInterval(interval);
-                        target.textContent = originalText;
-                    }
-                    iteration += originalText.length / 50;
-                }, 30);
-            });
+            target.addEventListener("mouseenter", () => runScramble(target, 900));
+            target.addEventListener("click", () => runScramble(target, 900));
         });
 
     // --- BOOT SEQUENCE (called from index.astro) ---
     const canvas = document.getElementById("hackerGlobe") as HTMLCanvasElement;
     const heroContent = document.getElementById("heroContent");
+    const heroActions = document.getElementById("heroActions");
 
-    const startHeroAnimations = () => {
-        // Hero content fades in
+    const startHeroAnimations = (instant = false) => {
         if (heroContent) heroContent.classList.add("visible");
 
-        // Globe appears
+        if (instant) {
+            if (canvas) canvas.style.opacity = "1";
+            if (heroActions) heroActions.classList.add("visible");
+            runWave();
+            window.dispatchEvent(new CustomEvent("hero-animations-done"));
+            return;
+        }
+
+        const h2El = document.querySelector(".hero-index .scramble-text") as HTMLElement;
+        const h1El = document.querySelector(".hero-index h1") as HTMLElement;
+        const pEl = document.querySelector(".hero-index p") as HTMLElement;
+
+        // Clear initial text briefly for the reveal
+        if (h1El) h1El.textContent = "";
+        if (pEl) pEl.textContent = "";
+
         setTimeout(() => {
             if (canvas) canvas.style.opacity = "1";
-        }, 300);
+        }, 150);
 
-        // h2 scramble starts
         setTimeout(() => {
-            scrambleH2();
-        }, 500);
+            if (h2El) runScramble(h2El, 1000);
+        }, 200);
 
-        // h1 typewriter starts
-        const h1El = document.querySelector(".hero-index h1") as HTMLElement;
         if (h1El) {
             setTimeout(() => {
-                typewriter(h1El, h1El.dataset.value || "", 55);
-            }, 2000);
+                typewriter(h1El, h1El.dataset.value || "", 32);
+            }, 900);
         }
 
-        // First terminal appears
         setTimeout(() => {
             runWave();
-        }, 2800);
+        }, 1400);
 
-        // p typewriter starts
-        const pEl = document.querySelector(".hero-index p") as HTMLElement;
         if (pEl) {
             setTimeout(() => {
-                typewriter(pEl, pEl.dataset.value || "", 14);
-            }, 3300);
-        }
-
-        // Notify page that hero animations are done (after p finishes ~5.4s)
-        setTimeout(() => {
+                typewriter(pEl, pEl.dataset.value || "", 11, () => {
+                    if (heroActions) heroActions.classList.add("visible");
+                    window.dispatchEvent(new CustomEvent("hero-animations-done"));
+                });
+            }, 1500);
+        } else {
+            if (heroActions) heroActions.classList.add("visible");
             window.dispatchEvent(new CustomEvent("hero-animations-done"));
-        }, 5500);
+        }
     };
 
-    // Expose globally so index.astro can call it
     (window as any).startHeroAnimations = startHeroAnimations;
 
     // --- 3D CANVAS GLOBE ANIMATION ---
@@ -427,7 +539,7 @@
                 const rect = canvas.getBoundingClientRect();
                 canvas.width = rect.width * window.devicePixelRatio;
                 canvas.height = rect.height * window.devicePixelRatio;
-                ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+                ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
             };
             resizeCanvas();
             window.addEventListener("resize", resizeCanvas);
@@ -465,7 +577,7 @@
 
             const getSphereRadius = () => {
                 const w = canvas.getBoundingClientRect().width;
-                return Math.round(w * 0.3);
+                return Math.max(80, Math.round(w * 0.34));
             };
 
             let currentRadius = getSphereRadius();
@@ -585,15 +697,15 @@
                         const dz = p1.z - p2.z;
                         const dist3d = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-                        if (dist3d < 45) {
+                        if (dist3d < 48) {
                             const pt1 = p1.trail[p1.trail.length - 1];
                             const pt2 = p2.trail[p2.trail.length - 1];
                             const avgDepth = (pt1.z + pt2.z) / 2;
                             const depthAlpha = (100 - avgDepth) / 200;
-                            const distAlpha = (45 - dist3d) / 45;
+                            const distAlpha = (48 - dist3d) / 48;
                             const alpha = Math.max(
                                 0,
-                                Math.min(0.2, depthAlpha * distAlpha * 0.45),
+                                Math.min(0.22, depthAlpha * distAlpha * 0.45),
                             );
 
                             ctx.strokeStyle = `rgba(0, 255, 102, ${alpha})`;
@@ -605,7 +717,7 @@
                     }
                 }
 
-                ctx.strokeStyle = "rgba(0, 255, 102, 0.08)";
+                ctx.strokeStyle = "rgba(0, 255, 102, 0.09)";
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.arc(cx, cy, currentRadius * 1.05, 0, Math.PI * 2);
@@ -635,13 +747,13 @@
                     const alpha = Math.max(0.08, Math.min(0.9, depthAlpha));
                     const size = p.baseSize * pt.scale;
 
-                    ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.8})`;
+                    ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.85})`;
                     ctx.beginPath();
                     ctx.arc(pt.x2d, pt.y2d, size, 0, Math.PI * 2);
                     ctx.fill();
 
                     if (pt.z < -30) {
-                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.15})`;
+                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.16})`;
                         ctx.beginPath();
                         ctx.arc(pt.x2d, pt.y2d, size * 2.5, 0, Math.PI * 2);
                         ctx.fill();
@@ -666,49 +778,37 @@
         active.forEach((el) => el.remove());
 
         const positions = [
-            { css: "left: 4%; top: 12%;" },
-            { css: "left: 6%; top: 68%;" },
-            { css: "right: 4%; top: 18%;" },
-            { css: "right: 6%; top: 72%;" },
+            { css: "left: 2%; top: 8%;" },
+            { css: "left: 4%; top: 70%;" },
+            { css: "right: 2%; top: 14%;" },
+            { css: "right: 4%; top: 72%;" },
         ];
 
         const commands = [
             [
                 "npm run build:prod",
                 "  [OK] Bundled in 45ms",
-                "  [OK] Service worker loaded",
+                "  [OK] Astro static ready",
             ],
             [
-                "git add .",
-                "git commit -m 'fix: UI'",
+                "git commit -m 'feat: facelift'",
                 "git push origin main",
                 "  [SUCCESS] Pushed",
             ],
             [
-                "ping -t danh.dev",
-                "  64 bytes from 1.1.1.1: seq=1 t=12ms",
-                "  64 bytes from 1.1.1.1: seq=2 t=14ms",
+                "ping -c 2 98danh.dev",
+                "  64 bytes: seq=1 t=12ms",
+                "  64 bytes: seq=2 t=14ms",
             ],
             [
-                "ssh root@server-node91",
-                "  Connecting to node91...",
-                "  Connection established",
+                "status --location",
+                "  Orán, Salta (AR)",
+                "  Agenda: ACTIVE",
             ],
             [
-                "decrypt --sha256 sec_key",
-                "  Searching dictionary...",
-                "  Key match found!",
-            ],
-            [
-                "port_check -a",
-                "  Port 80: OPEN",
-                "  Port 443: OPEN",
-                "  Port 22: CLOSED",
-            ],
-            [
-                "curl -I https://danh.dev",
-                "  [200 OK] html payload",
-                "  Assets parsed successfully",
+                "roadmap --sync",
+                "  [PM] Sprint tasks loaded",
+                "  [DEV] Ready to ship",
             ],
         ];
 
@@ -765,11 +865,11 @@
                         div.appendChild(line);
                         currentLineEl = line;
                         lineIdx++;
-                        setTimeout(printLine, Math.random() * 160 + 120);
+                        setTimeout(printLine, Math.random() * 140 + 110);
                     } else {
                         setTimeout(() => {
                             div.remove();
-                        }, 1500);
+                        }, 1600);
                     }
                 };
 
@@ -789,7 +889,7 @@
             const pos2 = isTLBR ? positions[3] : positions[1];
             createConsole(pos1.css, pickCommand());
             createConsole(pos2.css, pickCommand(), 250);
-        } else if (mode === 2) {
+        } else {
             const cornerIdx = Math.floor(Math.random() * positions.length);
             const pos = positions[cornerIdx];
             createConsole(pos.css, pickCommand(), 0, 0);

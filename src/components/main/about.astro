@@ -1,45 +1,114 @@
 ---
 import Panel from "./blocks/panels.astro";
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Panel id="panel-about" title="Sobre mí">
+<Panel id="panel-about" title="Sobre mí — ~/98danh">
     <div class="about-flex">
         <div class="about-bio">
-            <div class="about-avatar"></div>
-            <h3 class="about-name">Danh</h3>
-            <p class="about-role">Programador & Desarrollador Web</p>
+            <div class="about-avatar-wrap">
+                <img
+                    src={`${base}/avatar.png`}
+                    alt="Dany Heredia"
+                    class="about-avatar"
+                    width="128"
+                    height="128"
+                    loading="lazy"
+                />
+                <span class="avatar-status" title="Disponible para proyectos"></span>
+            </div>
+            <h3 class="about-name">Dany Heredia</h3>
+            <span class="about-handle">@98danh</span>
+            <p class="about-role">Project Management &amp; Programador Web</p>
+            <div class="about-location">
+                <span class="location-dot" aria-hidden="true">⌘</span>
+                <span>San Ramón de la Nueva Orán</span>
+            </div>
+            <blockquote class="about-quote">
+                “Una agenda, un poco de conocimiento y muchos proyectos por hacer.”
+            </blockquote>
             <p class="about-desc">
-                Apasionado por crear soluciones web escalables y funcionales.
-                Me especializo en frontend moderno y arquitecturas limpias,
-                siempre buscando combinar estética con rendimiento.
+                Combino gestión de proyectos con desarrollo web full-stack para llevar ideas desde la planificación hasta producción, priorizando arquitecturas limpias, rendimiento y soluciones prácticas.
             </p>
+            <div class="about-socials">
+                <a
+                    href="https://github.com/98DANH"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-pill"
+                >
+                    GitHub / 98DANH
+                </a>
+                <a
+                    href="https://www.linkedin.com/in/danh98"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-pill"
+                >
+                    LinkedIn / danh98
+                </a>
+                <a
+                    href="https://threads.net/98.danh"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-pill"
+                >
+                    Threads / 98.danh
+                </a>
+            </div>
         </div>
+
         <div class="about-skills">
-            <h3 class="skills-title">Habilidades</h3>
+            <h3 class="skills-title">&gt;_ Stack &amp; Habilidades</h3>
             <div class="skills-flex">
                 <div class="skill-item">
-                    <span class="skill-name">JavaScript</span>
+                    <div class="skill-header">
+                        <span class="skill-name">Project Management &amp; Metodologías Ágiles</span>
+                        <span class="skill-pct">90%</span>
+                    </div>
                     <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
                 </div>
                 <div class="skill-item">
-                    <span class="skill-name">TypeScript</span>
+                    <div class="skill-header">
+                        <span class="skill-name">JavaScript</span>
+                        <span class="skill-pct">90%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 90%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">Astro</span>
+                        <span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">CSS / Tailwind</span>
+                        <span class="skill-pct">85%</span>
+                    </div>
+                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span class="skill-name">TypeScript</span>
+                        <span class="skill-pct">80%</span>
+                    </div>
                     <div class="skill-bar"><div class="skill-fill" style="width: 80%"></div></div>
                 </div>
                 <div class="skill-item">
-                    <span class="skill-name">Astro</span>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-name">React</span>
+                    <div class="skill-header">
+                        <span class="skill-name">React</span>
+                        <span class="skill-pct">75%</span>
+                    </div>
                     <div class="skill-bar"><div class="skill-fill" style="width: 75%"></div></div>
                 </div>
                 <div class="skill-item">
-                    <span class="skill-name">Node.js</span>
+                    <div class="skill-header">
+                        <span class="skill-name">Node.js</span>
+                        <span class="skill-pct">70%</span>
+                    </div>
                     <div class="skill-bar"><div class="skill-fill" style="width: 70%"></div></div>
-                </div>
-                <div class="skill-item">
-                    <span class="skill-name">CSS / Tailwind</span>
-                    <div class="skill-bar"><div class="skill-fill" style="width: 85%"></div></div>
                 </div>
             </div>
         </div>
@@ -50,97 +119,203 @@ import Panel from "./blocks/panels.astro";
     .about-flex {
         display: flex;
         flex-wrap: wrap;
-        gap: 32px;
+        gap: 36px;
+        align-items: flex-start;
     }
 
     .about-bio {
-        flex: 1 1 280px;
+        flex: 1 1 300px;
         display: flex;
         flex-direction: column;
         align-items: center;
         text-align: center;
     }
 
+    .about-avatar-wrap {
+        position: relative;
+        margin-bottom: 14px;
+    }
+
     .about-avatar {
-        width: 120px;
-        height: 120px;
+        width: 124px;
+        height: 124px;
         border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid rgba(0, 255, 102, 0.45);
+        box-shadow: 0 0 24px rgba(0, 255, 102, 0.16);
         background: rgba(0, 255, 102, 0.08);
-        border: 2px solid rgba(0, 255, 102, 0.25);
-        margin-bottom: 16px;
+        display: block;
+    }
+
+    .avatar-status {
+        position: absolute;
+        right: 8px;
+        bottom: 8px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--terminal-green);
+        border: 2px solid #0c0c0c;
+        box-shadow: 0 0 10px var(--terminal-green);
     }
 
     .about-name {
-        font-family: "Courier New", monospace;
-        font-size: 1.5rem;
-        color: var(--title-color);
-        margin: 0 0 4px 0;
+        font-family: var(--font-mono);
+        font-size: 1.55rem;
+        color: var(--terminal-green);
+        margin: 0;
+    }
+
+    .about-handle {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--muted-color);
+        margin: 2px 0 8px;
     }
 
     .about-role {
         font-family: var(--unica);
-        font-size: 0.9em;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        font-size: 0.95rem;
         color: var(--accent-color);
-        margin: 0 0 16px 0;
+        margin: 0 0 10px 0;
+    }
+
+    .about-location {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        background: rgba(0, 255, 102, 0.07);
+        border: 1px solid rgba(0, 255, 102, 0.2);
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--secondary-color);
+        margin-bottom: 14px;
+    }
+
+    .location-dot {
+        color: var(--terminal-green);
+    }
+
+    .about-quote {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: #fff;
+        background: rgba(0, 255, 102, 0.05);
+        border-left: 2px solid var(--accent-color);
+        padding: 10px 14px;
+        margin: 0 0 14px 0;
+        border-radius: 0 6px 6px 0;
+        text-align: left;
+        max-width: 380px;
+        line-height: 1.5;
     }
 
     .about-desc {
         font-family: var(--text);
-        font-size: 0.95em;
-        color: var(--secondary-color);
+        font-size: 0.95rem;
+        color: var(--muted-color);
         line-height: 1.6;
-        margin: 0;
-        max-width: 360px;
+        margin: 0 0 16px 0;
+        max-width: 380px;
+    }
+
+    .about-socials {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .social-pill {
+        font-family: var(--font-mono);
+        font-size: 0.74rem;
+        color: var(--secondary-color);
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 1px solid rgba(0, 255, 102, 0.22);
+        background: rgba(0, 255, 102, 0.04);
+        transition:
+            border-color 0.2s ease,
+            color 0.2s ease,
+            background 0.2s ease;
+    }
+
+    .social-pill:hover {
+        color: var(--terminal-green);
+        border-color: rgba(0, 255, 102, 0.5);
+        background: rgba(0, 255, 102, 0.12);
     }
 
     .about-skills {
-        flex: 1 1 280px;
+        flex: 1 1 300px;
+        background: rgba(0, 255, 102, 0.025);
+        border: 1px solid rgba(0, 255, 102, 0.14);
+        border-radius: 8px;
+        padding: 20px;
     }
 
     .skills-title {
-        font-family: "Courier New", monospace;
+        font-family: var(--font-mono);
         font-size: 1rem;
-        color: var(--title-color);
-        margin: 0 0 16px 0;
+        color: var(--terminal-green);
+        margin: 0 0 18px 0;
     }
 
     .skills-flex {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
     }
 
     .skill-item {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 6px;
+    }
+
+    .skill-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
     }
 
     .skill-name {
-        font-family: "Courier New", monospace;
+        font-family: var(--font-mono);
         font-size: 0.8rem;
         color: var(--secondary-color);
     }
 
+    .skill-pct {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--accent-color);
+    }
+
     .skill-bar {
         width: 100%;
-        height: 6px;
+        height: 7px;
         background: rgba(0, 255, 102, 0.08);
-        border-radius: 3px;
+        border-radius: 999px;
         overflow: hidden;
     }
 
     .skill-fill {
         height: 100%;
-        background: linear-gradient(90deg, rgba(0, 255, 102, 0.6), #00ff66);
-        border-radius: 3px;
+        background: linear-gradient(90deg, #06923e, #00ff66);
+        border-radius: 999px;
+        box-shadow: 0 0 10px rgba(0, 255, 102, 0.25);
         transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
 
     @media (max-width: 768px) {
         .about-flex {
             flex-direction: column;
-            align-items: center;
+            align-items: stretch;
         }
     }
 </style>

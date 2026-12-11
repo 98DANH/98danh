@@ -2,36 +2,42 @@
 import Panel from "./blocks/panels.astro";
 ---
 
-<Panel id="panel-blog" title="Blog">
+<Panel id="panel-blog" title="Blog — ~/98danh/notes">
     <div class="blog-list">
         <article class="blog-post">
             <div class="blog-post__header">
                 <time class="blog-post__date">27 Jun 2026</time>
                 <span class="blog-post__category">Tutorial</span>
+                <span class="blog-post__read">4 min lectura</span>
             </div>
             <h3 class="blog-post__title">Cómo crear animaciones 3D con Canvas</h3>
-            <p class="blog-post__preview">Guía paso a paso para renderizar una esfera 3D interactiva usando HTML Canvas y JavaScript puro...</p>
-            <a href="#" class="blog-post__link">Leer más →</a>
+            <p class="blog-post__preview">
+                Guía paso a paso para renderizar una esfera 3D interactiva usando HTML Canvas y JavaScript puro, aplicando proyección de perspectiva y rotación por matrices.
+            </p>
         </article>
 
         <article class="blog-post">
             <div class="blog-post__header">
                 <time class="blog-post__date">20 Jun 2026</time>
                 <span class="blog-post__category">DevOps</span>
+                <span class="blog-post__read">3 min lectura</span>
             </div>
             <h3 class="blog-post__title">Mi setup de desarrollo con Astro</h3>
-            <p class="blog-post__preview">Por qué elegí Astro para mi portafolio y cómo configuré el build optimizado con TypeScript...</p>
-            <a href="#" class="blog-post__link">Leer más →</a>
+            <p class="blog-post__preview">
+                Por qué elegí Astro para mi portafolio estático y cómo estructuré los componentes modulares manteniendo cero JS innecesario en producción.
+            </p>
         </article>
 
         <article class="blog-post">
             <div class="blog-post__header">
                 <time class="blog-post__date">13 Jun 2026</time>
                 <span class="blog-post__category">Frontend</span>
+                <span class="blog-post__read">3 min lectura</span>
             </div>
-            <h3 class="blog-post__title">Efecto typewriter vanilla JS</h3>
-            <p class="blog-post__preview">Implementación de un efecto de escritura terminal sin dependencias, usando setInterval y manipulación del DOM...</p>
-            <a href="#" class="blog-post__link">Leer más →</a>
+            <h3 class="blog-post__title">Efecto typewriter en vanilla JS</h3>
+            <p class="blog-post__preview">
+                Implementación de un efecto de escritura terminal y scramble matrix sin dependencias externas, cuidando accesibilidad y rendimiento.
+            </p>
         </article>
     </div>
 </Panel>
@@ -40,69 +46,67 @@ import Panel from "./blocks/panels.astro";
     .blog-list {
         display: flex;
         flex-direction: column;
-        gap: 0;
+        gap: 14px;
     }
 
     .blog-post {
-        padding: 20px 0;
-        border-bottom: 1px solid rgba(0, 255, 102, 0.1);
+        padding: 18px 20px;
+        border-radius: 8px;
+        background: rgba(0, 255, 102, 0.025);
+        border: 1px solid rgba(0, 255, 102, 0.12);
+        transition:
+            border-color 0.25s ease,
+            background 0.25s ease;
     }
 
-    .blog-post:first-child {
-        padding-top: 0;
-    }
-
-    .blog-post:last-child {
-        border-bottom: none;
+    .blog-post:hover {
+        border-color: rgba(0, 255, 102, 0.32);
+        background: rgba(0, 255, 102, 0.045);
     }
 
     .blog-post__header {
         display: flex;
         align-items: center;
-        gap: 12px;
-        margin-bottom: 8px;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 10px;
     }
 
     .blog-post__date {
-        font-family: "Courier New", monospace;
+        font-family: var(--font-mono);
         font-size: 0.75rem;
-        color: rgba(0, 255, 102, 0.6);
+        color: rgba(0, 255, 102, 0.72);
     }
 
     .blog-post__category {
-        font-family: "Courier New", monospace;
+        font-family: var(--font-mono);
         font-size: 0.7rem;
         color: var(--accent-color);
-        background: rgba(230, 117, 20, 0.1);
-        border: 1px solid rgba(230, 117, 20, 0.25);
+        background: rgba(230, 117, 20, 0.12);
+        border: 1px solid rgba(230, 117, 20, 0.28);
         padding: 2px 8px;
-        border-radius: 3px;
+        border-radius: 4px;
+    }
+
+    .blog-post__read {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        color: var(--muted-color);
+        margin-left: auto;
     }
 
     .blog-post__title {
-        font-family: "Courier New", monospace;
-        font-size: 1.1rem;
-        color: var(--title-color);
+        font-family: var(--font-mono);
+        font-size: 1.08rem;
+        color: var(--terminal-green);
         margin: 0 0 8px 0;
     }
 
     .blog-post__preview {
         font-family: var(--text);
-        font-size: 0.9em;
+        font-size: 0.94rem;
         color: var(--secondary-color);
-        margin: 0 0 10px 0;
-        line-height: 1.5;
-    }
-
-    .blog-post__link {
-        font-family: "Courier New", monospace;
-        font-size: 0.8rem;
-        color: var(--accent-color);
-        text-decoration: none;
-        transition: color 0.2s ease;
-    }
-
-    .blog-post__link:hover {
-        color: #00ff66;
+        margin: 0;
+        line-height: 1.55;
     }
 </style>

@@ -8,8 +8,8 @@ import Contact from "./../components/main/contact.astro";
 ---
 
 <Base
-	Title="Home"
-	Description="Esta es mi pagina web donde muestro mis habilidades y proyectos"
+	Title="Portfolio"
+	Description="Dany Heredia (@98danh) — Project Management & Programador Web. Una agenda, un poco de conocimiento y muchos proyectos por hacer."
 >
 	<div class="boot-screen" id="bootScreen">
 		<div class="boot-terminal">
@@ -48,7 +48,6 @@ import Contact from "./../components/main/contact.astro";
 
 	.hero {
 		width: 100%;
-		margin-block-end: 3rem;
 	}
 
 	.boot-screen {
@@ -3409,73 +3408,112 @@ import Contact from "./../components/main/contact.astro";
 </style>
 
 <script>
-	document.body.classList.add("booting");
-
 	const bootScreen = document.getElementById("bootScreen");
+	const alreadyBooted = sessionStorage.getItem("danh_booted") === "1";
 
-	const bootMessages = [
-		"~/: inicializando sistema...",
-		"~/: cargando módulos core...",
-		"~/: globe renderer [OK]",
-		"~/: terminal interface [OK]",
-		"~/: secuencia de arranque completa",
-	];
-
-	let lineIndex = 0;
-
-	const addLine = () => {
-		if (lineIndex < bootMessages.length) {
-			const p = document.createElement("div");
-			p.className = "boot-line";
-			p.textContent = bootMessages[lineIndex];
-			bootScreen?.querySelector(".boot-terminal")?.appendChild(p);
-			lineIndex++;
-			setTimeout(addLine, 400);
-		} else {
-			setTimeout(() => {
-				bootScreen?.classList.add("fade-out");
-			}, 500);
-
-			setTimeout(() => {
-				(window as any).startHeroAnimations?.();
-			}, 900);
-
-			setTimeout(() => {
-				bootScreen?.remove();
-			}, 1400);
-		}
+	const finishBoot = (instant = false) => {
+		bootScreen?.classList.add("fade-out");
+		document.body.classList.remove("booting");
+		sessionStorage.setItem("danh_booted", "1");
+		(window as any).startHeroAnimations?.(instant);
+		setTimeout(() => {
+			bootScreen?.remove();
+		}, 400);
 	};
 
-	addLine();
+	if (alreadyBooted) {
+		bootScreen?.remove();
+		(window as any).startHeroAnimations?.(true);
+	} else {
+		document.body.classList.add("booting");
+
+		const bootMessages = [
+			"~/98danh: inicializando sistema...",
+			"~/98danh: cargando módulos core...",
+			"~/98danh: globe renderer [OK]",
+			"~/98danh: terminal interface [OK]",
+			"~/98danh: sistema listo",
+		];
+
+		let lineIndex = 0;
+		let skipped = false;
+
+		const skipBoot = () => {
+			if (skipped) return;
+			skipped = true;
+			finishBoot(true);
+		};
+
+		bootScreen?.addEventListener("click", skipBoot, { once: true });
+		window.addEventListener("keydown", skipBoot, { once: true });
+
+		const addLine = () => {
+			if (skipped) return;
+			if (lineIndex < bootMessages.length) {
+				const p = document.createElement("div");
+				p.className = "boot-line";
+				p.textContent = bootMessages[lineIndex];
+				bootScreen?.querySelector(".boot-terminal")?.appendChild(p);
+				lineIndex++;
+				setTimeout(addLine, 170);
+			} else {
+				setTimeout(() => {
+					if (!skipped) finishBoot(false);
+				}, 250);
+			}
+		};
+
+		addLine();
+	}
 
 	window.addEventListener("hero-animations-done", () => {
 		document.body.classList.remove("booting");
 	});
 
 	// --- PANEL CONTROL ---
+	const syncDockActive = (activeId: string | null) => {
+		document.querySelectorAll(".nav-panel-btn").forEach((btn) => {
+			const targetId = btn.getAttribute("data-panel");
+			btn.classList.toggle("active", Boolean(activeId && targetId === activeId));
+		});
+	};
+
 	const openPanel = (id: string) => {
 		document.querySelectorAll(".panel.active").forEach((p) => {
 			const w = p.querySelector(".panel-window");
 			w?.classList.remove("maximized");
 			p.classList.remove("active");
+			p.setAttribute("aria-hidden", "true");
 		});
 		const panel = document.getElementById(id);
-		panel?.classList.add("active");
-		document.body.style.overflow = "hidden";
+		if (panel) {
+			panel.classList.add("active");
+			panel.setAttribute("aria-hidden", "false");
+			document.body.style.overflow = "hidden";
+			syncDockActive(id);
+		}
 	};
 
 	const closePanel = (panel: Element) => {
 		const w = panel.querySelector(".panel-window");
 		w?.classList.remove("maximized");
 		panel.classList.remove("active");
+		panel.setAttribute("aria-hidden", "true");
 		document.body.style.overflow = "";
+		syncDockActive(null);
 		if (document.fullscreenElement) document.exitFullscreen();
 	};
 
 	document.querySelectorAll("[data-panel]").forEach((btn) => {
 		btn.addEventListener("click", () => {
 			const id = btn.getAttribute("data-panel");
-			if (id) openPanel(id);
+			if (!id) return;
+			const panel = document.getElementById(id);
+			if (panel?.classList.contains("active")) {
+				closePanel(panel);
+			} else {
+				openPanel(id);
+			}
 		});
 	});
 
@@ -3518,12 +3556,8 @@ import Contact from "./../components/main/contact.astro";
 	document.addEventListener("keydown", (e) => {
 		if (e.key === "Escape") {
 			document.querySelectorAll(".panel.active").forEach((p) => {
-				const w = p.querySelector(".panel-window");
-				w?.classList.remove("maximized");
-				p.classList.remove("active");
+				closePanel(p);
 			});
-			document.body.style.overflow = "";
-			if (document.fullscreenElement) document.exitFullscreen();
 		}
 	});
 </script>

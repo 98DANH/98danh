@@ -2,40 +2,91 @@
 import Panel from "./blocks/panels.astro";
 ---
 
-<Panel id="panel-contacto" title="Contacto">
+<Panel id="panel-contacto" title="Contacto — ~/98danh/connect">
     <div class="contact-flex">
-        <form class="contact-form">
+        <form class="contact-form" id="contactForm">
             <div class="form-group">
                 <label class="form-label" for="name">Nombre</label>
-                <input class="form-input" type="text" id="name" placeholder="Tu nombre" />
+                <input
+                    class="form-input"
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    placeholder="Tu nombre"
+                />
             </div>
             <div class="form-group">
                 <label class="form-label" for="email">Email</label>
-                <input class="form-input" type="email" id="email" placeholder="tu@email.com" />
+                <input
+                    class="form-input"
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    placeholder="tu@email.com"
+                />
             </div>
             <div class="form-group">
                 <label class="form-label" for="message">Mensaje</label>
-                <textarea class="form-input form-textarea" id="message" rows="5" placeholder="Escribe tu mensaje..."></textarea>
+                <textarea
+                    class="form-input form-textarea"
+                    id="message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Contame sobre tu proyecto o idea..."
+                ></textarea>
             </div>
-            <button class="form-submit" type="submit">Enviar mensaje →</button>
+            <div class="form-footer">
+                <button class="form-submit" type="submit">Enviar mensaje →</button>
+                <span class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></span>
+            </div>
         </form>
+
         <div class="contact-links">
-            <h3 class="contact-links__title">Redes</h3>
-            <a href="#" class="contact-link">
+            <h3 class="contact-links__title">&gt;_ Redes &amp; Perfiles</h3>
+            <p class="contact-links__subtitle">
+                San Ramón de la Nueva Orán · Disponible para proyectos web y gestión.
+            </p>
+            <a
+                href="https://github.com/98DANH"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+            >
                 <span class="contact-link__icon">⬢</span>
-                <span>GitHub</span>
+                <span class="contact-link__info">
+                    <strong>GitHub</strong>
+                    <small>github.com/98DANH</small>
+                </span>
+                <span class="contact-link__arrow">↗</span>
             </a>
-            <a href="#" class="contact-link">
+            <a
+                href="https://www.linkedin.com/in/danh98"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+            >
                 <span class="contact-link__icon">⬢</span>
-                <span>LinkedIn</span>
+                <span class="contact-link__info">
+                    <strong>LinkedIn</strong>
+                    <small>linkedin.com/in/danh98</small>
+                </span>
+                <span class="contact-link__arrow">↗</span>
             </a>
-            <a href="#" class="contact-link">
+            <a
+                href="https://threads.net/98.danh"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link"
+            >
                 <span class="contact-link__icon">⬢</span>
-                <span>Twitter / X</span>
-            </a>
-            <a href="mailto:hola@danh.dev" class="contact-link">
-                <span class="contact-link__icon">⬢</span>
-                <span>hola@danh.dev</span>
+                <span class="contact-link__info">
+                    <strong>Threads</strong>
+                    <small>@98.danh</small>
+                </span>
+                <span class="contact-link__arrow">↗</span>
             </a>
         </div>
     </div>
@@ -49,45 +100,47 @@ import Panel from "./blocks/panels.astro";
     }
 
     .contact-form {
-        flex: 1 1 300px;
+        flex: 1 1 310px;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: 14px;
     }
 
     .form-group {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: 5px;
     }
 
     .form-label {
-        font-family: "Courier New", monospace;
-        font-size: 0.8rem;
-        color: #00ff66;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--terminal-green);
     }
 
     .form-input {
         font-family: var(--text);
-        font-size: 0.95em;
+        font-size: 0.95rem;
         color: var(--text-color);
         background: rgba(0, 255, 102, 0.04);
-        border: 1px solid rgba(0, 255, 102, 0.2);
-        border-radius: 4px;
+        border: 1px solid rgba(0, 255, 102, 0.22);
+        border-radius: 6px;
         padding: 10px 12px;
         outline: none;
         transition:
             border-color 0.2s ease,
-            box-shadow 0.2s ease;
+            box-shadow 0.2s ease,
+            background 0.2s ease;
     }
 
     .form-input:focus {
-        border-color: rgba(0, 255, 102, 0.5);
-        box-shadow: 0 0 8px rgba(0, 255, 102, 0.1);
+        border-color: rgba(0, 255, 102, 0.58);
+        background: rgba(0, 255, 102, 0.07);
+        box-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
     }
 
     .form-input::placeholder {
-        color: rgba(0, 255, 102, 0.3);
+        color: rgba(211, 236, 205, 0.35);
     }
 
     .form-textarea {
@@ -95,66 +148,112 @@ import Panel from "./blocks/panels.astro";
         min-height: 100px;
     }
 
-    .form-submit {
-        font-family: "Courier New", monospace;
-        font-size: 0.9rem;
-        color: #00ff66;
-        background: rgba(0, 255, 102, 0.08);
-        border: 1px solid rgba(0, 255, 102, 0.3);
-        border-radius: 4px;
-        padding: 10px 20px;
-        cursor: pointer;
-        transition:
-            background 0.2s ease,
-            border-color 0.2s ease;
-        align-self: flex-start;
-    }
-
-    .form-submit:hover {
-        background: rgba(0, 255, 102, 0.15);
-        border-color: rgba(0, 255, 102, 0.5);
-    }
-
-    .contact-links {
-        flex: 1 1 200px;
+    .form-footer {
         display: flex;
-        flex-direction: column;
+        align-items: center;
+        flex-wrap: wrap;
         gap: 12px;
     }
 
+    .form-submit {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: #00ff66;
+        background: rgba(0, 255, 102, 0.08);
+        border: 1px solid rgba(0, 255, 102, 0.35);
+        border-radius: 6px;
+        padding: 10px 18px;
+        cursor: pointer;
+        transition:
+            background 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    .form-submit:hover {
+        background: rgba(0, 255, 102, 0.16);
+        border-color: rgba(0, 255, 102, 0.6);
+        transform: translateY(-1px);
+    }
+
+    .form-feedback {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--terminal-green);
+    }
+
+    .contact-links {
+        flex: 1 1 240px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
     .contact-links__title {
-        font-family: "Courier New", monospace;
+        font-family: var(--font-mono);
         font-size: 1rem;
-        color: var(--title-color);
-        margin: 0 0 4px 0;
+        color: var(--terminal-green);
+        margin: 0;
+    }
+
+    .contact-links__subtitle {
+        font-family: var(--text);
+        font-size: 0.88rem;
+        color: var(--muted-color);
+        margin: 0 0 6px 0;
+        line-height: 1.5;
     }
 
     .contact-link {
         display: flex;
         align-items: center;
-        gap: 10px;
-        font-family: "Courier New", monospace;
-        font-size: 0.9rem;
+        gap: 12px;
+        font-family: var(--font-mono);
         color: var(--secondary-color);
         text-decoration: none;
-        padding: 8px 12px;
-        border-radius: 4px;
-        border: 1px solid transparent;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid rgba(0, 255, 102, 0.14);
+        background: rgba(0, 255, 102, 0.025);
         transition:
             color 0.2s ease,
             border-color 0.2s ease,
-            background 0.2s ease;
+            background 0.2s ease,
+            transform 0.2s ease;
     }
 
     .contact-link:hover {
         color: #00ff66;
-        border-color: rgba(0, 255, 102, 0.2);
-        background: rgba(0, 255, 102, 0.05);
+        border-color: rgba(0, 255, 102, 0.36);
+        background: rgba(0, 255, 102, 0.07);
+        transform: translateX(3px);
     }
 
     .contact-link__icon {
-        color: #00ff66;
-        font-size: 0.8rem;
+        color: var(--accent-color);
+        font-size: 0.9rem;
+    }
+
+    .contact-link__info {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        gap: 2px;
+    }
+
+    .contact-link__info strong {
+        font-size: 0.88rem;
+        font-weight: 600;
+    }
+
+    .contact-link__info small {
+        font-size: 0.74rem;
+        color: var(--muted-color);
+    }
+
+    .contact-link__arrow {
+        color: rgba(0, 255, 102, 0.65);
+        font-size: 0.85rem;
     }
 
     @media (max-width: 768px) {
@@ -163,3 +262,16 @@ import Panel from "./blocks/panels.astro";
         }
     }
 </style>
+
+<script>
+    const contactForm = document.getElementById("contactForm") as HTMLFormElement | null;
+    const contactFeedback = document.getElementById("contactFeedback");
+
+    contactForm?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (contactFeedback) {
+            contactFeedback.textContent = "[OK] Mensaje preparado. ¡Gracias por escribir!";
+        }
+        contactForm.reset();
+    });
+</script>
