@@ -35,7 +35,7 @@
         </div>
         <div class="globe-container">
             <div class="globe-reticle" aria-hidden="true"></div>
-            <canvas id="hackerGlobe"></canvas>
+            <canvas id="hackerGlobe" title="Arrastrá para rotar el planeta"></canvas>
         </div>
     </div>
 </div>
@@ -90,8 +90,8 @@
         padding: 5px 12px;
         margin-bottom: 1rem;
         border-radius: 999px;
-        background: rgba(0, 255, 102, 0.06);
-        border: 1px solid rgba(0, 255, 102, 0.22);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-accent);
         font-family: var(--font-mono);
         font-size: 0.72rem;
         color: var(--secondary-color);
@@ -102,14 +102,15 @@
         width: 7px;
         height: 7px;
         border-radius: 50%;
-        background: var(--terminal-green);
-        box-shadow: 0 0 8px var(--terminal-green);
+        background: var(--accent-color);
+        box-shadow: 0 0 8px var(--accent-color);
         animation: pulse-dot 2s infinite;
     }
 
     .status-handle {
-        color: var(--accent-color);
-        border-left: 1px solid rgba(0, 255, 102, 0.2);
+        color: var(--primary-color);
+        font-weight: 600;
+        border-left: 1px solid var(--border-subtle);
         padding-left: 8px;
     }
 
@@ -135,23 +136,21 @@
         flex-wrap: wrap;
         cursor: pointer;
         text-align: center;
-        color: var(--terminal-green);
-        text-shadow: 0 0 18px rgba(0, 255, 102, 0.22);
+        color: var(--title-color);
+        text-shadow: 0 0 18px var(--glow-accent);
         letter-spacing: -0.02em;
         line-height: 1.15;
     }
 
     :global(.scramble-char) {
-        color: #00ff66;
-        text-shadow: 0 0 8px rgba(0, 255, 102, 0.8);
+        color: var(--accent-color);
+        text-shadow: 0 0 8px var(--glow-accent);
         font-weight: bold;
     }
 
     :global(.active-char) {
-        color: var(--title-color);
-        text-shadow:
-            0 0 8px #00ff66,
-            0 0 20px #00ff66;
+        color: var(--primary-color);
+        text-shadow: 0 0 12px var(--glow-accent);
         font-weight: bold;
     }
 
@@ -161,7 +160,7 @@
         font-size: clamp(1.05rem, 2.4vw, 1.65rem);
         font-weight: 400;
         letter-spacing: 0.08em;
-        color: var(--accent-color);
+        color: light-dark(#152641, #7db0ff);
         margin: 0.65rem 0 0.85rem;
         width: 100%;
         min-height: 1.4em;
@@ -207,9 +206,9 @@
         gap: 6px;
         padding: 9px 16px;
         border-radius: 6px;
-        border: 1px solid rgba(0, 255, 102, 0.25);
-        background: rgba(0, 255, 102, 0.05);
-        color: var(--secondary-color);
+        border: 1px solid var(--border-accent);
+        background: var(--surface-subtle);
+        color: var(--text-color);
         font-family: var(--font-mono);
         font-size: 0.82rem;
         cursor: pointer;
@@ -222,28 +221,28 @@
     }
 
     .hero-btn:hover {
-        background: rgba(0, 255, 102, 0.12);
-        border-color: rgba(0, 255, 102, 0.55);
-        color: var(--terminal-green);
+        background: var(--surface-subtle-hover);
+        border-color: var(--accent-color);
+        color: var(--accent-color);
         transform: translateY(-2px);
-        box-shadow: 0 6px 18px rgba(0, 255, 102, 0.12);
+        box-shadow: 0 6px 18px var(--glow-accent);
     }
 
     .hero-btn--primary {
-        background: rgba(230, 117, 20, 0.14);
-        border-color: rgba(230, 117, 20, 0.5);
-        color: #ffd8b5;
+        background: var(--primary-color);
+        border-color: var(--primary-color);
+        color: var(--palette-light-blue);
     }
 
     .hero-btn--primary:hover {
-        background: rgba(230, 117, 20, 0.24);
-        border-color: var(--accent-color);
-        color: #fff;
-        box-shadow: 0 6px 20px rgba(230, 117, 20, 0.22);
+        background: light-dark(#0e5ad9, #2b7cff);
+        border-color: light-dark(#0e5ad9, #c3f84a);
+        color: #ffffff;
+        box-shadow: 0 6px 20px rgba(19, 108, 252, 0.32);
     }
 
     .hero-btn__prompt {
-        color: var(--accent-color);
+        color: var(--palette-green);
         font-weight: 700;
     }
 
@@ -262,7 +261,7 @@
         position: absolute;
         inset: 8%;
         border-radius: 50%;
-        border: 1px dashed rgba(0, 255, 102, 0.14);
+        border: 1px dashed var(--border-accent);
         pointer-events: none;
         animation: spin-slow 45s linear infinite;
     }
@@ -280,13 +279,17 @@
         width: 100%;
         height: 100%;
         cursor: grab;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
         background: transparent;
-        filter: drop-shadow(0 0 18px rgba(0, 255, 102, 0.35));
+        filter: drop-shadow(0 0 18px var(--glow-accent));
         opacity: 0;
         transition: opacity 0.8s ease;
     }
 
-    #hackerGlobe:active {
+    #hackerGlobe:active,
+    #hackerGlobe.dragging {
         cursor: grabbing;
     }
 
@@ -295,19 +298,20 @@
         position: absolute;
         font-family: var(--font-mono);
         font-size: 0.65rem;
-        color: #00ff66;
-        text-shadow: 0 0 4px rgba(0, 255, 102, 0.8);
-        border: 1px solid rgba(0, 255, 102, 0.28);
-        border-left: 3px solid #00ff66;
+        color: var(--accent-color);
+        text-shadow: 0 0 4px var(--glow-accent);
+        border: 1px solid var(--border-accent);
+        border-left: 3px solid var(--accent-color);
         padding: 7px 10px;
         pointer-events: none;
         display: none;
         white-space: nowrap;
         z-index: 10;
-        background: rgba(12, 16, 14, 0.72);
-        backdrop-filter: blur(4px);
-        border-radius: 4px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+        background: var(--surface-color);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border-radius: 6px;
+        box-shadow: 0 6px 18px var(--shadow-window);
         box-sizing: border-box;
         min-width: 150px;
         text-align: left;
@@ -327,7 +331,7 @@
     :global(.floating-terminal .cursor),
     :global(.typewriter-cursor) {
         font-weight: bold;
-        color: #00ff66;
+        color: var(--accent-color);
         margin-left: 2px;
         animation: terminal-cursor-blink 0.8s infinite;
     }
@@ -494,7 +498,6 @@
         const h1El = document.querySelector(".hero-index h1") as HTMLElement;
         const pEl = document.querySelector(".hero-index p") as HTMLElement;
 
-        // Clear initial text briefly for the reveal
         if (h1El) h1El.textContent = "";
         if (pEl) pEl.textContent = "";
 
@@ -531,10 +534,33 @@
 
     (window as any).startHeroAnimations = startHeroAnimations;
 
-    // --- 3D CANVAS GLOBE ANIMATION ---
+    if ((window as any).__bootComplete) {
+        startHeroAnimations(Boolean((window as any).__bootInstant));
+    } else {
+        window.addEventListener(
+            "boot-complete",
+            (e: Event) => {
+                const detail = (e as CustomEvent<{ instant?: boolean }>).detail;
+                startHeroAnimations(Boolean(detail?.instant));
+            },
+            { once: true },
+        );
+    }
+
+    // --- 3D CANVAS GLOBE ANIMATION (Drag-to-rotate + System Theme Sync) ---
     if (canvas) {
         const ctx = canvas.getContext("2d");
         if (ctx) {
+            const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
+            let globeRgb = themeQuery.matches ? "195, 248, 74" : "19, 108, 252";
+            let secondaryRgb = themeQuery.matches ? "19, 108, 252" : "21, 38, 65";
+
+            const syncGlobeTheme = (isDark: boolean) => {
+                globeRgb = isDark ? "195, 248, 74" : "19, 108, 252";
+                secondaryRgb = isDark ? "19, 108, 252" : "21, 38, 65";
+            };
+            themeQuery.addEventListener("change", (e) => syncGlobeTheme(e.matches));
+
             const resizeCanvas = () => {
                 const rect = canvas.getBoundingClientRect();
                 canvas.width = rect.width * window.devicePixelRatio;
@@ -569,7 +595,7 @@
                         x: x * sphereRadius,
                         y: y * sphereRadius,
                         z: z * sphereRadius,
-                        baseSize: Math.random() * 1.4 + 0.8,
+                        baseSize: Math.random() * 1.4 + 0.9,
                         trail: [],
                     });
                 }
@@ -583,48 +609,54 @@
             let currentRadius = getSphereRadius();
             generatePoints(currentRadius, 110);
 
-            let baseAngleX = 0;
-            let baseAngleY = 0;
-            let targetAngleX = 0;
-            let targetAngleY = 0;
-            let angleX = 0;
-            let angleY = 0;
+            let rotX = 0.2;
+            let rotY = 0;
+            let velX = 0;
+            let velY = 0;
+            const autoSpinY = 0.0028;
 
-            canvas.addEventListener("mousemove", (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const cx = rect.width / 2;
-                const cy = rect.height / 2;
-                const x = e.clientX - rect.left - cx;
-                const y = e.clientY - rect.top - cy;
-                targetAngleX = (y / cy) * 0.015;
-                targetAngleY = (x / cx) * 0.015;
+            let isDragging = false;
+            let activePointerId: number | null = null;
+            let lastX = 0;
+            let lastY = 0;
+
+            canvas.addEventListener("pointerdown", (e) => {
+                isDragging = true;
+                activePointerId = e.pointerId;
+                lastX = e.clientX;
+                lastY = e.clientY;
+                velX = 0;
+                velY = 0;
+                canvas.classList.add("dragging");
+                canvas.setPointerCapture(e.pointerId);
             });
 
-            canvas.addEventListener("mouseleave", () => {
-                targetAngleX = 0;
-                targetAngleY = 0;
+            canvas.addEventListener("pointermove", (e) => {
+                if (!isDragging || e.pointerId !== activePointerId) return;
+                const dx = e.clientX - lastX;
+                const dy = e.clientY - lastY;
+                lastX = e.clientX;
+                lastY = e.clientY;
+
+                const sensitivity = 0.0075;
+                velY = -dx * sensitivity;
+                velX = dy * sensitivity;
+                rotY += velY;
+                rotX += velX;
             });
 
-            canvas.addEventListener(
-                "touchmove",
-                (e) => {
-                    if (e.touches.length > 0) {
-                        const rect = canvas.getBoundingClientRect();
-                        const cx = rect.width / 2;
-                        const cy = rect.height / 2;
-                        const x = e.touches[0].clientX - rect.left - cx;
-                        const y = e.touches[0].clientY - rect.top - cy;
-                        targetAngleX = (y / cy) * 0.015;
-                        targetAngleY = (x / cx) * 0.015;
-                    }
-                },
-                { passive: true },
-            );
+            const endDrag = (e: PointerEvent) => {
+                if (e.pointerId !== activePointerId) return;
+                isDragging = false;
+                activePointerId = null;
+                canvas.classList.remove("dragging");
+                if (canvas.hasPointerCapture(e.pointerId)) {
+                    canvas.releasePointerCapture(e.pointerId);
+                }
+            };
 
-            canvas.addEventListener("touchend", () => {
-                targetAngleX = 0;
-                targetAngleY = 0;
-            });
+            canvas.addEventListener("pointerup", endDrag);
+            canvas.addEventListener("pointercancel", endDrag);
 
             let resizeTimeout: number | null = null;
             window.addEventListener("resize", () => {
@@ -639,30 +671,28 @@
             });
 
             const render = () => {
-                baseAngleX += 0.001;
-                baseAngleY += 0.0025;
-
-                angleX += (targetAngleX - angleX) * 0.08;
-                angleY += (targetAngleY - angleY) * 0.08;
-
-                const currentAngleX = baseAngleX + angleX;
-                const currentAngleY = baseAngleY + angleY;
+                if (!isDragging) {
+                    rotX += velX;
+                    rotY += velY + autoSpinY;
+                    velX *= 0.94;
+                    velY *= 0.94;
+                }
 
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 const cx = canvas.width / (2 * window.devicePixelRatio);
                 const cy = canvas.height / (2 * window.devicePixelRatio);
 
-                const cosX = Math.cos(currentAngleX);
-                const sinX = Math.sin(currentAngleX);
-                const cosY = Math.cos(currentAngleY);
-                const sinY = Math.sin(currentAngleY);
+                const cosX = Math.cos(rotX);
+                const sinX = Math.sin(rotX);
+                const cosY = Math.cos(rotY);
+                const sinY = Math.sin(rotY);
 
                 points.forEach((p) => {
-                    let x1 = p.x * cosY - p.z * sinY;
-                    let z1 = p.z * cosY + p.x * sinY;
-                    let y2 = p.y * cosX - z1 * sinX;
-                    let z2 = z1 * cosX + p.y * sinX;
+                    const x1 = p.x * cosY - p.z * sinY;
+                    const z1 = p.z * cosY + p.x * sinY;
+                    const y2 = p.y * cosX - z1 * sinX;
+                    const z2 = z1 * cosX + p.y * sinX;
 
                     const fov = 280;
                     const scale = fov / (fov + z2);
@@ -676,21 +706,18 @@
                 });
 
                 const sortedPoints = [...points].sort((a, b) => {
-                    const az =
-                        a.trail.length > 0 ? a.trail[a.trail.length - 1].z : 0;
-                    const bz =
-                        b.trail.length > 0 ? b.trail[b.trail.length - 1].z : 0;
+                    const az = a.trail.length > 0 ? a.trail[a.trail.length - 1].z : 0;
+                    const bz = b.trail.length > 0 ? b.trail[b.trail.length - 1].z : 0;
                     return bz - az;
                 });
 
-                ctx.lineWidth = 0.5;
+                ctx.lineWidth = 0.6;
                 for (let i = 0; i < sortedPoints.length; i++) {
                     for (let j = i + 1; j < sortedPoints.length; j++) {
                         const p1 = sortedPoints[i];
                         const p2 = sortedPoints[j];
 
-                        if (p1.trail.length === 0 || p2.trail.length === 0)
-                            continue;
+                        if (p1.trail.length === 0 || p2.trail.length === 0) continue;
 
                         const dx = p1.x - p2.x;
                         const dy = p1.y - p2.y;
@@ -703,12 +730,9 @@
                             const avgDepth = (pt1.z + pt2.z) / 2;
                             const depthAlpha = (100 - avgDepth) / 200;
                             const distAlpha = (48 - dist3d) / 48;
-                            const alpha = Math.max(
-                                0,
-                                Math.min(0.22, depthAlpha * distAlpha * 0.45),
-                            );
+                            const alpha = Math.max(0, Math.min(0.28, depthAlpha * distAlpha * 0.55));
 
-                            ctx.strokeStyle = `rgba(0, 255, 102, ${alpha})`;
+                            ctx.strokeStyle = `rgba(${globeRgb}, ${alpha})`;
                             ctx.beginPath();
                             ctx.moveTo(pt1.x2d, pt1.y2d);
                             ctx.lineTo(pt2.x2d, pt2.y2d);
@@ -717,7 +741,7 @@
                     }
                 }
 
-                ctx.strokeStyle = "rgba(0, 255, 102, 0.09)";
+                ctx.strokeStyle = `rgba(${secondaryRgb}, 0.16)`;
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.arc(cx, cy, currentRadius * 1.05, 0, Math.PI * 2);
@@ -730,13 +754,12 @@
                         const pt = p.trail[i];
                         const depthAlpha = (110 - pt.z) / 210;
                         const alpha =
-                            Math.max(0.04, Math.min(0.7, depthAlpha)) *
+                            Math.max(0.05, Math.min(0.7, depthAlpha)) *
                             ((i + 1) / p.trail.length) *
                             0.3;
-                        const size =
-                            p.baseSize * pt.scale * ((i + 1) / p.trail.length);
+                        const size = p.baseSize * pt.scale * ((i + 1) / p.trail.length);
 
-                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha})`;
+                        ctx.fillStyle = `rgba(${globeRgb}, ${alpha})`;
                         ctx.beginPath();
                         ctx.arc(pt.x2d, pt.y2d, size, 0, Math.PI * 2);
                         ctx.fill();
@@ -744,16 +767,16 @@
 
                     const pt = p.trail[p.trail.length - 1];
                     const depthAlpha = (110 - pt.z) / 210;
-                    const alpha = Math.max(0.08, Math.min(0.9, depthAlpha));
+                    const alpha = Math.max(0.12, Math.min(0.95, depthAlpha));
                     const size = p.baseSize * pt.scale;
 
-                    ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.85})`;
+                    ctx.fillStyle = `rgba(${globeRgb}, ${alpha * 0.9})`;
                     ctx.beginPath();
                     ctx.arc(pt.x2d, pt.y2d, size, 0, Math.PI * 2);
                     ctx.fill();
 
                     if (pt.z < -30) {
-                        ctx.fillStyle = `rgba(0, 255, 102, ${alpha * 0.16})`;
+                        ctx.fillStyle = `rgba(${globeRgb}, ${alpha * 0.18})`;
                         ctx.beginPath();
                         ctx.arc(pt.x2d, pt.y2d, size * 2.5, 0, Math.PI * 2);
                         ctx.fill();
@@ -791,7 +814,7 @@
                 "  [OK] Astro static ready",
             ],
             [
-                "git commit -m 'feat: facelift'",
+                "git commit -m 'feat: theme'",
                 "git push origin main",
                 "  [SUCCESS] Pushed",
             ],

@@ -115,15 +115,15 @@ import Panel from "./blocks/panels.astro";
     .form-label {
         font-family: var(--font-mono);
         font-size: 0.78rem;
-        color: var(--terminal-green);
+        color: var(--title-color);
     }
 
     .form-input {
         font-family: var(--text);
         font-size: 0.95rem;
         color: var(--text-color);
-        background: rgba(0, 255, 102, 0.04);
-        border: 1px solid rgba(0, 255, 102, 0.22);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
         border-radius: 6px;
         padding: 10px 12px;
         outline: none;
@@ -134,13 +134,14 @@ import Panel from "./blocks/panels.astro";
     }
 
     .form-input:focus {
-        border-color: rgba(0, 255, 102, 0.58);
-        background: rgba(0, 255, 102, 0.07);
-        box-shadow: 0 0 12px rgba(0, 255, 102, 0.12);
+        border-color: var(--accent-color);
+        background: var(--surface-subtle-hover);
+        box-shadow: 0 0 12px var(--glow-accent);
     }
 
     .form-input::placeholder {
-        color: rgba(211, 236, 205, 0.35);
+        color: var(--muted-color);
+        opacity: 0.65;
     }
 
     .form-textarea {
@@ -158,9 +159,9 @@ import Panel from "./blocks/panels.astro";
     .form-submit {
         font-family: var(--font-mono);
         font-size: 0.85rem;
-        color: #00ff66;
-        background: rgba(0, 255, 102, 0.08);
-        border: 1px solid rgba(0, 255, 102, 0.35);
+        color: var(--palette-light-blue);
+        background: var(--primary-color);
+        border: 1px solid var(--primary-color);
         border-radius: 6px;
         padding: 10px 18px;
         cursor: pointer;
@@ -171,15 +172,15 @@ import Panel from "./blocks/panels.astro";
     }
 
     .form-submit:hover {
-        background: rgba(0, 255, 102, 0.16);
-        border-color: rgba(0, 255, 102, 0.6);
+        background: light-dark(#0e5ad9, #2b7cff);
+        border-color: var(--accent-color);
         transform: translateY(-1px);
     }
 
     .form-feedback {
         font-family: var(--font-mono);
         font-size: 0.78rem;
-        color: var(--terminal-green);
+        color: var(--accent-color);
     }
 
     .contact-links {
@@ -192,7 +193,7 @@ import Panel from "./blocks/panels.astro";
     .contact-links__title {
         font-family: var(--font-mono);
         font-size: 1rem;
-        color: var(--terminal-green);
+        color: var(--title-color);
         margin: 0;
     }
 
@@ -213,8 +214,8 @@ import Panel from "./blocks/panels.astro";
         text-decoration: none;
         padding: 10px 14px;
         border-radius: 8px;
-        border: 1px solid rgba(0, 255, 102, 0.14);
-        background: rgba(0, 255, 102, 0.025);
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-subtle);
         transition:
             color 0.2s ease,
             border-color 0.2s ease,
@@ -223,14 +224,14 @@ import Panel from "./blocks/panels.astro";
     }
 
     .contact-link:hover {
-        color: #00ff66;
-        border-color: rgba(0, 255, 102, 0.36);
-        background: rgba(0, 255, 102, 0.07);
+        color: var(--accent-color);
+        border-color: var(--border-accent);
+        background: var(--surface-subtle-hover);
         transform: translateX(3px);
     }
 
     .contact-link__icon {
-        color: var(--accent-color);
+        color: var(--primary-color);
         font-size: 0.9rem;
     }
 
@@ -252,7 +253,7 @@ import Panel from "./blocks/panels.astro";
     }
 
     .contact-link__arrow {
-        color: rgba(0, 255, 102, 0.65);
+        color: var(--accent-color);
         font-size: 0.85rem;
     }
 

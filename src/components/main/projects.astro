@@ -112,8 +112,8 @@ RateLimit: 100 req/min</code></pre>
     .project-card {
         display: flex;
         flex-direction: column;
-        background: rgba(0, 255, 102, 0.03);
-        border: 1px solid rgba(0, 255, 102, 0.14);
+        background: var(--surface-subtle);
+        border: 1px solid var(--border-subtle);
         border-radius: 8px;
         overflow: hidden;
         transition:
@@ -123,9 +123,9 @@ RateLimit: 100 req/min</code></pre>
     }
 
     .project-card:hover {
-        border-color: rgba(0, 255, 102, 0.38);
+        border-color: var(--border-accent);
         transform: translateY(-3px);
-        box-shadow: 0 10px 26px rgba(0, 255, 102, 0.08);
+        box-shadow: 0 10px 26px var(--glow-accent);
     }
 
     .project-card__preview {
@@ -135,25 +135,19 @@ RateLimit: 100 req/min</code></pre>
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        border-bottom: 1px solid rgba(0, 255, 102, 0.12);
+        border-bottom: 1px solid var(--border-subtle);
         background:
-            linear-gradient(135deg, rgba(0, 255, 102, 0.08), rgba(12, 16, 14, 0.9)),
-            repeating-linear-gradient(
-                0deg,
-                transparent,
-                transparent 2px,
-                rgba(0, 255, 102, 0.03) 3px
-            );
+            linear-gradient(135deg, rgba(19, 108, 252, 0.22), var(--palette-dark-blue));
     }
 
     .project-card__preview--dash {
         background:
-            linear-gradient(135deg, rgba(230, 117, 20, 0.1), rgba(12, 16, 14, 0.92));
+            linear-gradient(135deg, rgba(195, 248, 74, 0.22), var(--palette-dark-blue));
     }
 
     .project-card__preview--api {
         background:
-            linear-gradient(135deg, rgba(1, 74, 173, 0.18), rgba(12, 16, 14, 0.92));
+            linear-gradient(135deg, rgba(19, 108, 252, 0.34), #0e1a30);
     }
 
     .preview-dots {
@@ -165,11 +159,11 @@ RateLimit: 100 req/min</code></pre>
         width: 8px;
         height: 8px;
         border-radius: 50%;
-        background: rgba(0, 255, 102, 0.35);
+        background: rgba(232, 244, 252, 0.35);
     }
 
     .preview-dots span:first-child {
-        background: rgba(230, 117, 20, 0.65);
+        background: var(--palette-green);
     }
 
     .preview-code {
@@ -177,8 +171,7 @@ RateLimit: 100 req/min</code></pre>
         font-family: var(--font-mono);
         font-size: 0.74rem;
         line-height: 1.45;
-        color: var(--terminal-green);
-        opacity: 0.9;
+        color: var(--palette-green);
         overflow: hidden;
     }
 
@@ -192,7 +185,7 @@ RateLimit: 100 req/min</code></pre>
     .project-card__title {
         font-family: var(--font-mono);
         font-size: 1.05rem;
-        color: var(--terminal-green);
+        color: var(--title-color);
         margin: 0 0 8px 0;
     }
 
@@ -215,9 +208,9 @@ RateLimit: 100 req/min</code></pre>
     .tag {
         font-family: var(--font-mono);
         font-size: 0.7rem;
-        color: #00ff66;
-        background: rgba(0, 255, 102, 0.08);
-        border: 1px solid rgba(0, 255, 102, 0.22);
+        color: var(--badge-text);
+        background: var(--badge-bg);
+        border: 1px solid var(--badge-border);
         padding: 2px 8px;
         border-radius: 4px;
     }
@@ -226,18 +219,19 @@ RateLimit: 100 req/min</code></pre>
         display: flex;
         gap: 12px;
         padding-top: 10px;
-        border-top: 1px solid rgba(0, 255, 102, 0.08);
+        border-top: 1px solid var(--border-subtle);
     }
 
     .project-link {
         font-family: var(--font-mono);
         font-size: 0.8rem;
-        color: var(--accent-color);
+        color: var(--primary-color);
+        font-weight: 600;
         text-decoration: none;
         transition: color 0.2s ease;
     }
 
     .project-link:hover {
-        color: #00ff66;
+        color: var(--accent-color);
     }
 </style>
