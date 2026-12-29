@@ -4,7 +4,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Panel id="panel-about" title="Sobre mí — ~/98danh">
-    <div class="about-flex">
+    <div class="about-layout">
         <div class="about-bio">
             <div class="about-avatar-wrap">
                 <img
@@ -21,135 +21,109 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                 ></span>
             </div>
             <h3 class="about-name">Dany Heredia</h3>
-            <span class="about-handle">@98danh</span>
-            <p class="about-role">Project Management &amp; Programador Web</p>
-            <div class="about-location">
-                <span class="location-dot" aria-hidden="true">
-                    ⌘
-                </span>
-                <span>San Ramón de la Nueva Orán</span>
-            </div>
-            <blockquote class="about-quote">
-                “Una agenda, un poco de conocimiento y muchos proyectos por
-                hacer.”
-            </blockquote>
-            <p class="about-desc">
-                Combino gestión de proyectos con desarrollo web full-stack para
-                llevar ideas desde la planificación hasta producción,
-                priorizando arquitecturas limpias, rendimiento y soluciones
-                prácticas.
+            <p class="about-role">
+                Desarrollo web, coordinación e implementación de proyectos
             </p>
-            <div class="about-socials">
-                <a
-                    href="https://github.com/98DANH"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-pill"
-                >
-                    GitHub / 98DANH
-                </a>
-                <a
-                    href="https://www.linkedin.com/in/danh98"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-pill"
-                >
-                    LinkedIn / danh98
-                </a>
-                <a
-                    href="https://threads.net/98.danh"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="social-pill"
-                >
-                    Threads / 98.danh
-                </a>
+            <div class="about-desc-group">
+                <p class="about-desc">
+                    Soy un profesional multidisciplinario con formación técnica y experiencia en desarrollo de soluciones digitales y coordinación de proyectos. Me involucro en distintas etapas: comprender necesidades, evaluar alternativas, organizar recursos e implementar soluciones, siempre desde una mirada práctica para resolver problemas.
+                </p>
+                <p class="about-desc">
+                    Mi recorrido abarca trabajos electromecánicos, fabricación, mantenimiento, servicios independientes, desarrollo web y organización de eventos. Actualmente busco orientar mi carrera hacia la tecnología y la implementación de proyectos digitales.
+                </p>
             </div>
         </div>
 
-        <div class="about-skills">
-            <h3 class="skills-title">&gt;_ Stack &amp; Habilidades</h3>
-            <div class="skills-flex">
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">
-                            Project Management &amp; Metodologías Ágiles
-                        </span>
-                        <span class="skill-pct">90%</span>
+        <div class="about-details">
+            <section class="detail-card">
+                <h3 class="detail-title">&gt;_ Recorrido</h3>
+                <ul class="timeline-list">
+                    <li class="timeline-item">
+                        <span class="timeline-date">2023 – Act.</span>
+                        <div>
+                            <strong>Zenta Running &amp; ZR-System</strong>
+                            <p>Coordinación operativa y desarrollo de plataforma web propia para gestión de inscripciones, pagos y operación de carrera.</p>
+                        </div>
+                    </li>
+                    <li class="timeline-item">
+                        <span class="timeline-date">2017 – Act.</span>
+                        <div>
+                            <strong>Servicios técnicos independientes · Deltronik Solutions</strong>
+                            <p>Presupuestos, compras, coordinación con proveedores y ejecución técnica (electricidad, fabricación, mantenimiento), hoy en transición hacia soluciones digitales.</p>
+                        </div>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="detail-card">
+                <h3 class="detail-title">&gt;_ Formación</h3>
+                <ul class="edu-list">
+                    <li>
+                        <strong>Google Project Management (Coursera)</strong>
+                        <span>Especialización completa (7 cursos) · Agile, Scrum, Kanban, WBS, RACI, riesgos (ROAM) y UAT.</span>
+                    </li>
+                    <li>
+                        <strong>Marketing Digital y Comercio Electrónico</strong>
+                        <span>Fundación Construyamos.</span>
+                    </li>
+                    <li>
+                        <strong>Técnico Electromecánico</strong>
+                        <span>Escuela Técnica N.º 3134 · Egreso 2017.</span>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="detail-card">
+                <h3 class="detail-title">&gt;_ Herramientas &amp; Práctica</h3>
+                <div class="stack-groups">
+                    <div class="stack-group">
+                        <span class="stack-label">Web &amp; Cloud</span>
+                        <div class="stack-tags">
+                            <span class="stack-tag">Astro</span>
+                            <span class="stack-tag">JavaScript / TypeScript</span>
+                            <span class="stack-tag">Cloudflare Workers</span>
+                            <span class="stack-tag">SQL / SQLite</span>
+                            <span class="stack-tag">Git &amp; CI/CD</span>
+                        </div>
                     </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 90%"></div>
+                    <div class="stack-group">
+                        <span class="stack-label">Integraciones</span>
+                        <div class="stack-tags">
+                            <span class="stack-tag">Mercado Pago API</span>
+                            <span class="stack-tag">Google OAuth</span>
+                            <span class="stack-tag">Webhooks &amp; APIs REST</span>
+                        </div>
+                    </div>
+                    <div class="stack-group">
+                        <span class="stack-label">Gestión &amp; Operación</span>
+                        <div class="stack-tags">
+                            <span class="stack-tag">Planificación &amp; Alcance</span>
+                            <span class="stack-tag">Presupuestos</span>
+                            <span class="stack-tag">Scrum / Kanban</span>
+                            <span class="stack-tag">Proveedores &amp; Clientes</span>
+                        </div>
                     </div>
                 </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">JavaScript</span>
-                        <span class="skill-pct">90%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 90%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">Astro</span>
-                        <span class="skill-pct">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">CSS / Tailwind</span>
-                        <span class="skill-pct">85%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 85%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">TypeScript</span>
-                        <span class="skill-pct">80%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 80%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">React</span>
-                        <span class="skill-pct">75%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 75%"></div>
-                    </div>
-                </div>
-                <div class="skill-item">
-                    <div class="skill-header">
-                        <span class="skill-name">Node.js</span>
-                        <span class="skill-pct">70%</span>
-                    </div>
-                    <div class="skill-bar">
-                        <div class="skill-fill" style="width: 70%"></div>
-                    </div>
-                </div>
-            </div>
+            </section>
         </div>
     </div>
 </Panel>
 
 <style>
-    .about-flex {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 36px;
-        align-items: flex-start;
+    .about-layout {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 28px;
+        align-items: start;
+    }
+
+    @media (min-width: 860px) {
+        .about-layout {
+            grid-template-columns: minmax(260px, 340px) 1fr;
+        }
     }
 
     .about-bio {
-        flex: 1 1 300px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -162,12 +136,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
 
     .about-avatar {
-        width: 124px;
-        height: 124px;
+        width: 120px;
+        height: 120px;
         border-radius: 50%;
         object-fit: cover;
-        border: 2px solid var(--border-accent);
-        box-shadow: 0 0 24px var(--glow-accent);
+        border: 2px solid var(--border-subtle);
         background: var(--surface-subtle);
         display: block;
     }
@@ -181,171 +154,138 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         border-radius: 50%;
         background: var(--palette-green);
         border: 2px solid var(--background-color);
-        box-shadow: 0 0 10px var(--palette-green);
     }
 
     .about-name {
         font-family: var(--font-mono);
-        font-size: 1.55rem;
+        font-size: 1.45rem;
         color: var(--title-color);
-        margin: 0;
-    }
-
-    .about-handle {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--muted-color);
-        margin: 2px 0 8px;
+        margin: 0 0 6px 0;
     }
 
     .about-role {
         font-family: var(--unica);
         text-transform: uppercase;
         letter-spacing: 0.06em;
-        font-size: 0.95rem;
+        font-size: 0.92rem;
         color: var(--primary-color);
-        margin: 0 0 10px 0;
-    }
-
-    .about-location {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 4px 10px;
-        border-radius: 999px;
-        background: var(--surface-subtle);
-        border: 1px solid var(--border-accent);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--secondary-color);
-        margin-bottom: 14px;
-    }
-
-    .location-dot {
-        color: var(--accent-color);
-    }
-
-    .about-quote {
-        font-family: var(--font-mono);
-        font-size: 0.85rem;
-        color: var(--text-color);
-        background: var(--surface-subtle);
-        border-left: 3px solid var(--primary-color);
-        padding: 10px 14px;
         margin: 0 0 14px 0;
-        border-radius: 0 6px 6px 0;
+    }
+
+    .about-desc-group {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 340px;
         text-align: left;
-        max-width: 380px;
-        line-height: 1.5;
     }
 
     .about-desc {
         font-family: var(--text);
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         color: var(--muted-color);
-        line-height: 1.6;
-        margin: 0 0 16px 0;
-        max-width: 380px;
+        line-height: 1.65;
+        margin: 0;
     }
 
-    .about-socials {
+    .about-details {
         display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
+        flex-direction: column;
+        gap: 16px;
     }
 
-    .social-pill {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--secondary-color);
-        padding: 5px 10px;
-        border-radius: 5px;
-        border: 1px solid var(--border-accent);
-        background: var(--surface-subtle);
-        transition:
-            border-color 0.2s ease,
-            color 0.2s ease,
-            background 0.2s ease;
-    }
-
-    .social-pill:hover {
-        color: var(--accent-color);
-        border-color: var(--accent-color);
-        background: var(--surface-subtle-hover);
-    }
-
-    .about-skills {
-        flex: 1 1 300px;
+    .detail-card {
         background: var(--surface-subtle);
         border: 1px solid var(--border-subtle);
         border-radius: 8px;
-        padding: 20px;
+        padding: 18px;
     }
 
-    .skills-title {
+    .detail-title {
         font-family: var(--font-mono);
-        font-size: 1rem;
+        font-size: 0.95rem;
         color: var(--title-color);
-        margin: 0 0 18px 0;
+        margin: 0 0 14px 0;
     }
 
-    .skills-flex {
+    .timeline-list,
+    .edu-list {
         display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 12px;
     }
 
-    .skill-item {
+    .timeline-item {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 12px;
+        align-items: start;
+    }
+
+    @media (max-width: 520px) {
+        .timeline-item {
+            grid-template-columns: 1fr;
+            gap: 4px;
+        }
+    }
+
+    .timeline-date {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        color: var(--primary-color);
+        font-weight: 600;
+        padding-top: 2px;
+    }
+
+    .timeline-item strong,
+    .edu-list strong {
+        display: block;
+        font-family: var(--font-mono);
+        font-size: 0.84rem;
+        color: var(--text-color);
+        margin-bottom: 3px;
+    }
+
+    .timeline-item p,
+    .edu-list span {
+        margin: 0;
+        font-family: var(--text);
+        font-size: 0.86rem;
+        color: var(--muted-color);
+        line-height: 1.5;
+    }
+
+    .stack-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .stack-group {
         display: flex;
         flex-direction: column;
         gap: 6px;
     }
 
-    .skill-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-    }
-
-    .skill-name {
+    .stack-label {
         font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--secondary-color);
+        font-size: 0.74rem;
+        color: var(--muted-color);
     }
 
-    .skill-pct {
+    .stack-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .stack-tag {
         font-family: var(--font-mono);
         font-size: 0.72rem;
-        color: var(--primary-color);
-        font-weight: 600;
-    }
-
-    .skill-bar {
-        width: 100%;
-        height: 7px;
-        background: light-dark(rgba(21, 38, 65, 0.1), rgba(232, 244, 252, 0.1));
-        border-radius: 999px;
-        overflow: hidden;
-    }
-
-    .skill-fill {
-        height: 100%;
-        background: linear-gradient(
-            90deg,
-            var(--palette-blue),
-            var(--palette-green)
-        );
-        border-radius: 999px;
-        box-shadow: 0 0 10px var(--glow-accent);
-        transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-
-    @media (max-width: 768px) {
-        .about-flex {
-            flex-direction: column;
-            align-items: stretch;
-        }
+        color: var(--badge-text);
+        background: var(--badge-bg);
+        border: 1px solid var(--badge-border);
+        padding: 3px 8px;
+        border-radius: 4px;
     }
 </style>

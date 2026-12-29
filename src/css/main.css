@@ -1,39 +1,39 @@
 :root {
     color-scheme: light dark;
 
-    /* Core Palette */
+    /* Core Solid Palette */
     --palette-blue: #136cfc;
     --palette-dark-blue: #152641;
     --palette-green: #c3f84a;
     --palette-light-blue: #e8f4fc;
 
-    /* Adaptive Surfaces & Backgrounds */
+    /* Adaptive Solid Surfaces & Backgrounds */
     --background-color: light-dark(#e8f4fc, #152641);
-    --surface-color: light-dark(rgba(255, 255, 255, 0.82), rgba(15, 28, 49, 0.86));
-    --surface-elevated: light-dark(rgba(255, 255, 255, 0.94), rgba(21, 38, 65, 0.95));
-    --surface-subtle: light-dark(rgba(19, 108, 252, 0.06), rgba(195, 248, 74, 0.05));
-    --surface-subtle-hover: light-dark(rgba(19, 108, 252, 0.11), rgba(195, 248, 74, 0.1));
-    --backdrop-color: light-dark(rgba(21, 38, 65, 0.35), rgba(8, 15, 28, 0.68));
+    --surface-color: light-dark(#ffffff, #1b2f50);
+    --surface-elevated: light-dark(#ffffff, #182b49);
+    --surface-subtle: light-dark(#dcebfa, #20375c);
+    --surface-subtle-hover: light-dark(#cfe4f8, #274370);
+    --backdrop-color: light-dark(rgba(21, 38, 65, 0.35), rgba(10, 19, 34, 0.72));
 
     /* Adaptive Typography */
     --text-color: light-dark(#152641, #e8f4fc);
-    --secondary-color: light-dark(rgba(21, 38, 65, 0.86), rgba(232, 244, 252, 0.88));
-    --muted-color: light-dark(rgba(21, 38, 65, 0.64), rgba(232, 244, 252, 0.68));
+    --secondary-color: light-dark(#243b5e, #d4e6f5);
+    --muted-color: light-dark(#4a6285, #9cb4cf);
 
-    /* Adaptive Accents */
+    /* Adaptive Solid Accents (sin neón) */
     --primary-color: #136cfc;
     --accent-color: light-dark(#136cfc, #c3f84a);
     --accent-contrast: light-dark(#e8f4fc, #152641);
-    --title-color: light-dark(#136cfc, #c3f84a);
-    --badge-bg: light-dark(#c3f84a, rgba(195, 248, 74, 0.14));
-    --badge-text: light-dark(#152641, #c3f84a);
-    --badge-border: light-dark(rgba(21, 38, 65, 0.18), rgba(195, 248, 74, 0.32));
+    --title-color: light-dark(#152641, #e8f4fc);
+    --badge-bg: light-dark(#c3f84a, #243e66);
+    --badge-text: light-dark(#152641, #e8f4fc);
+    --badge-border: light-dark(#aedf3e, #36578c);
 
-    /* Borders & Shadows */
-    --border-subtle: light-dark(rgba(21, 38, 65, 0.14), rgba(232, 244, 252, 0.14));
-    --border-accent: light-dark(rgba(19, 108, 252, 0.3), rgba(195, 248, 74, 0.32));
-    --glow-accent: light-dark(rgba(19, 108, 252, 0.18), rgba(195, 248, 74, 0.2));
-    --shadow-window: light-dark(rgba(21, 38, 65, 0.16), rgba(5, 10, 20, 0.72));
+    /* Solid Borders & Natural Shadows */
+    --border-subtle: light-dark(#c5dcf2, #2b4570);
+    --border-accent: light-dark(#136cfc, #3f67a8);
+    --glow-accent: transparent;
+    --shadow-window: light-dark(rgba(21, 38, 65, 0.12), rgba(7, 14, 26, 0.55));
 
     --font-mono: var(--mono), "JetBrains Mono", "Courier New", monospace;
 }
@@ -52,9 +52,6 @@ html {
 body {
     overflow-x: hidden;
     background-color: var(--background-color);
-    background-image:
-        radial-gradient(circle at 78% 22%, light-dark(rgba(19, 108, 252, 0.1), rgba(19, 108, 252, 0.18)) 0%, transparent 48%),
-        radial-gradient(circle at 18% 82%, light-dark(rgba(195, 248, 74, 0.22), rgba(195, 248, 74, 0.08)) 0%, transparent 45%);
     color: var(--text-color);
     font-family: var(--text), system-ui, sans-serif;
     min-height: 100dvh;
@@ -65,8 +62,8 @@ body {
 }
 
 ::selection {
-    background: light-dark(rgba(19, 108, 252, 0.22), rgba(195, 248, 74, 0.28));
-    color: var(--text-color);
+    background: light-dark(#136cfc, #c3f84a);
+    color: light-dark(#e8f4fc, #152641);
 }
 
 ul,

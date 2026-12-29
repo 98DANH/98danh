@@ -77,13 +77,9 @@ const { id, title } = Astro.props;
         display: flex;
         flex-direction: column;
         background: var(--surface-elevated);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border: 1px solid var(--border-accent);
+        border: 1px solid var(--border-subtle);
         border-radius: 12px;
-        box-shadow:
-            0 20px 60px var(--shadow-window),
-            0 0 28px var(--glow-accent);
+        box-shadow: 0 20px 60px var(--shadow-window);
         transform: scale(0.94) translateY(18px);
         opacity: 0;
         transition:
@@ -131,15 +127,14 @@ const { id, title } = Astro.props;
     }
 
     .panel-icon {
-        color: var(--accent-color);
+        color: var(--primary-color);
         font-size: 0.9rem;
-        text-shadow: 0 0 6px var(--glow-accent);
     }
 
     .panel-titlebar__title {
         font-family: var(--font-mono);
         font-size: 0.8rem;
-        color: var(--accent-color);
+        color: var(--text-color);
         flex: 1;
         text-align: center;
     }

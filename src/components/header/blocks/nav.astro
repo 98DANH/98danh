@@ -608,12 +608,8 @@ const homeHref = `${base}/`;
         min-height: 50px;
         padding: 8px 14px;
         background-color: var(--surface-color);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        border: 1px solid var(--border-accent);
-        box-shadow:
-            0 10px 30px var(--shadow-window),
-            0 0 18px var(--glow-accent);
+        border: 1px solid var(--border-subtle);
+        box-shadow: 0 10px 28px var(--shadow-window);
         border-radius: 14px;
         z-index: 50;
         transition:
@@ -693,14 +689,14 @@ const homeHref = `${base}/`;
 
     a.active,
     .nav-panel-btn.active {
-        background-color: light-dark(rgba(19, 108, 252, 0.12), rgba(195, 248, 74, 0.14));
+        background-color: var(--surface-subtle);
     }
 
     a.active svg,
     .nav-panel-btn.active svg,
     a.active .nav__label,
     .nav-panel-btn.active .nav__label {
-        color: var(--accent-color);
+        color: var(--primary-color);
     }
 
     a.active::after,
@@ -711,8 +707,7 @@ const homeHref = `${base}/`;
         width: 5px;
         height: 5px;
         border-radius: 50%;
-        background: var(--accent-color);
-        box-shadow: 0 0 6px var(--accent-color);
+        background: var(--primary-color);
     }
 
     a:hover,

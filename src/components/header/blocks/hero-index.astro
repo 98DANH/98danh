@@ -1,5 +1,4 @@
 ---
-
 ---
 
 <div class="hero-index">
@@ -7,35 +6,53 @@
         <div class="hero-text">
             <div class="hero-status">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span class="status-text">ONLINE · San Ramón de la Nueva Orán</span>
+                <span class="status-text">
+                    Tecnología, proyectos y soluciones digitales.
+                </span>
                 <span class="status-handle">@98danh</span>
             </div>
-            <h2 data-value="Hola, Soy Dany Heredia" class="scramble-text" title="Click o hover para re-escanear">
-                Hola, Soy Dany Heredia
-            </h2>
-            <h1 data-value="Project Management & Programador Web">
-                Project Management &amp; Programador Web
-            </h1>
-            <p
-                data-value="Una agenda, un poco de conocimiento y muchos proyectos por hacer. Soluciones a medida para impulsar ideas y optimizar procesos."
+            <h2
+                data-value="Hola, Soy Danh"
+                class="scramble-text"
+                title="Click o hover para re-escanear"
             >
-                Una agenda, un poco de conocimiento y muchos proyectos por hacer. Soluciones a medida para impulsar ideas y optimizar procesos.
+                Hola, Soy Danh
+            </h2>
+            <h1 data-value="Desarrollo web, coordinación e implementación de proyectos.">
+                Desarrollo web, coordinación e implementación de proyectos.
+            </h1>
+            <p data-value="Me dedico a desarrollar soluciones digitales, organizar proyectos y encontrar formas prácticas de resolver problemas. Me gusta involucrarme en todo el proceso: desde una idea inicial hasta verla funcionando.">
+                Me dedico a desarrollar soluciones digitales, organizar
+                proyectos y encontrar formas prácticas de resolver problemas. Me
+                gusta involucrarme en todo el proceso: desde una idea inicial
+                hasta verla funcionando.
             </p>
             <div class="hero-actions" id="heroActions">
-                <button type="button" class="hero-btn hero-btn--primary" data-panel="panel-proyectos">
+                <button
+                    type="button"
+                    class="hero-btn hero-btn--primary"
+                    data-panel="panel-proyectos"
+                >
                     <span class="hero-btn__prompt">&gt;_</span> Ver Proyectos
                 </button>
                 <button type="button" class="hero-btn" data-panel="panel-about">
                     Sobre mí
                 </button>
-                <button type="button" class="hero-btn" data-panel="panel-contacto">
+                <button
+                    type="button"
+                    class="hero-btn"
+                    data-panel="panel-contacto"
+                >
                     Contacto
                 </button>
             </div>
         </div>
         <div class="globe-container">
             <div class="globe-reticle" aria-hidden="true"></div>
-            <canvas id="hackerGlobe" title="Arrastrá para rotar el planeta"></canvas>
+            <canvas
+                id="hackerGlobe"
+                title="Arrastrá para rotar el planeta"
+            ></canvas>
         </div>
     </div>
 </div>
@@ -90,8 +107,8 @@
         padding: 5px 12px;
         margin-bottom: 1rem;
         border-radius: 999px;
-        background: var(--surface-subtle);
-        border: 1px solid var(--border-accent);
+        background: var(--surface-color);
+        border: 1px solid var(--border-subtle);
         font-family: var(--font-mono);
         font-size: 0.72rem;
         color: var(--secondary-color);
@@ -99,12 +116,11 @@
     }
 
     .status-dot {
-        width: 7px;
-        height: 7px;
+        width: 8px;
+        height: 8px;
         border-radius: 50%;
-        background: var(--accent-color);
-        box-shadow: 0 0 8px var(--accent-color);
-        animation: pulse-dot 2s infinite;
+        background: var(--palette-green);
+        border: 1px solid var(--border-subtle);
     }
 
     .status-handle {
@@ -115,7 +131,8 @@
     }
 
     @keyframes pulse-dot {
-        0%, 100% {
+        0%,
+        100% {
             opacity: 1;
             transform: scale(1);
         }
@@ -137,20 +154,17 @@
         cursor: pointer;
         text-align: center;
         color: var(--title-color);
-        text-shadow: 0 0 18px var(--glow-accent);
         letter-spacing: -0.02em;
         line-height: 1.15;
     }
 
     :global(.scramble-char) {
-        color: var(--accent-color);
-        text-shadow: 0 0 8px var(--glow-accent);
+        color: var(--primary-color);
         font-weight: bold;
     }
 
     :global(.active-char) {
-        color: var(--primary-color);
-        text-shadow: 0 0 12px var(--glow-accent);
+        color: var(--palette-green);
         font-weight: bold;
     }
 
@@ -222,10 +236,9 @@
 
     .hero-btn:hover {
         background: var(--surface-subtle-hover);
-        border-color: var(--accent-color);
-        color: var(--accent-color);
+        border-color: var(--primary-color);
+        color: var(--text-color);
         transform: translateY(-2px);
-        box-shadow: 0 6px 18px var(--glow-accent);
     }
 
     .hero-btn--primary {
@@ -235,10 +248,9 @@
     }
 
     .hero-btn--primary:hover {
-        background: light-dark(#0e5ad9, #2b7cff);
-        border-color: light-dark(#0e5ad9, #c3f84a);
+        background: #0e5ad9;
+        border-color: #0e5ad9;
         color: #ffffff;
-        box-shadow: 0 6px 20px rgba(19, 108, 252, 0.32);
     }
 
     .hero-btn__prompt {
@@ -283,7 +295,6 @@
         user-select: none;
         -webkit-user-select: none;
         background: transparent;
-        filter: drop-shadow(0 0 18px var(--glow-accent));
         opacity: 0;
         transition: opacity 0.8s ease;
     }
@@ -298,18 +309,15 @@
         position: absolute;
         font-family: var(--font-mono);
         font-size: 0.65rem;
-        color: var(--accent-color);
-        text-shadow: 0 0 4px var(--glow-accent);
-        border: 1px solid var(--border-accent);
-        border-left: 3px solid var(--accent-color);
+        color: var(--text-color);
+        border: 1px solid var(--border-subtle);
+        border-left: 3px solid var(--primary-color);
         padding: 7px 10px;
         pointer-events: none;
         display: none;
         white-space: nowrap;
         z-index: 10;
         background: var(--surface-color);
-        backdrop-filter: blur(6px);
-        -webkit-backdrop-filter: blur(6px);
         border-radius: 6px;
         box-shadow: 0 6px 18px var(--shadow-window);
         box-sizing: border-box;
@@ -337,7 +345,8 @@
     }
 
     @keyframes terminal-cursor-blink {
-        0%, 100% {
+        0%,
+        100% {
             opacity: 0;
         }
         50% {
@@ -404,7 +413,12 @@
 
 <script>
     // --- TYPEWRITER EFFECT ---
-    const typewriter = (element: HTMLElement, text: string, speed: number, onDone?: () => void) => {
+    const typewriter = (
+        element: HTMLElement,
+        text: string,
+        speed: number,
+        onDone?: () => void,
+    ) => {
         let i = 0;
         element.innerHTML = '<span class="typewriter-cursor">\u258B</span>';
 
@@ -474,7 +488,9 @@
         .querySelectorAll(".hero-index .scramble-text")
         .forEach((element) => {
             const target = element as HTMLElement;
-            target.addEventListener("mouseenter", () => runScramble(target, 900));
+            target.addEventListener("mouseenter", () =>
+                runScramble(target, 900),
+            );
             target.addEventListener("click", () => runScramble(target, 900));
         });
 
@@ -494,7 +510,9 @@
             return;
         }
 
-        const h2El = document.querySelector(".hero-index .scramble-text") as HTMLElement;
+        const h2El = document.querySelector(
+            ".hero-index .scramble-text",
+        ) as HTMLElement;
         const h1El = document.querySelector(".hero-index h1") as HTMLElement;
         const pEl = document.querySelector(".hero-index p") as HTMLElement;
 
@@ -523,7 +541,9 @@
             setTimeout(() => {
                 typewriter(pEl, pEl.dataset.value || "", 11, () => {
                     if (heroActions) heroActions.classList.add("visible");
-                    window.dispatchEvent(new CustomEvent("hero-animations-done"));
+                    window.dispatchEvent(
+                        new CustomEvent("hero-animations-done"),
+                    );
                 });
             }, 1500);
         } else {
@@ -551,21 +571,34 @@
     if (canvas) {
         const ctx = canvas.getContext("2d");
         if (ctx) {
-            const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-            let globeRgb = themeQuery.matches ? "195, 248, 74" : "19, 108, 252";
-            let secondaryRgb = themeQuery.matches ? "19, 108, 252" : "21, 38, 65";
+            const themeQuery = window.matchMedia(
+                "(prefers-color-scheme: dark)",
+            );
+            let globeRgb = themeQuery.matches ? "232, 244, 252" : "19, 108, 252";
+            let secondaryRgb = themeQuery.matches
+                ? "19, 108, 252"
+                : "21, 38, 65";
 
             const syncGlobeTheme = (isDark: boolean) => {
-                globeRgb = isDark ? "195, 248, 74" : "19, 108, 252";
+                globeRgb = isDark ? "232, 244, 252" : "19, 108, 252";
                 secondaryRgb = isDark ? "19, 108, 252" : "21, 38, 65";
             };
-            themeQuery.addEventListener("change", (e) => syncGlobeTheme(e.matches));
+            themeQuery.addEventListener("change", (e) =>
+                syncGlobeTheme(e.matches),
+            );
 
             const resizeCanvas = () => {
                 const rect = canvas.getBoundingClientRect();
                 canvas.width = rect.width * window.devicePixelRatio;
                 canvas.height = rect.height * window.devicePixelRatio;
-                ctx.setTransform(window.devicePixelRatio, 0, 0, window.devicePixelRatio, 0, 0);
+                ctx.setTransform(
+                    window.devicePixelRatio,
+                    0,
+                    0,
+                    window.devicePixelRatio,
+                    0,
+                    0,
+                );
             };
             resizeCanvas();
             window.addEventListener("resize", resizeCanvas);
@@ -706,8 +739,10 @@
                 });
 
                 const sortedPoints = [...points].sort((a, b) => {
-                    const az = a.trail.length > 0 ? a.trail[a.trail.length - 1].z : 0;
-                    const bz = b.trail.length > 0 ? b.trail[b.trail.length - 1].z : 0;
+                    const az =
+                        a.trail.length > 0 ? a.trail[a.trail.length - 1].z : 0;
+                    const bz =
+                        b.trail.length > 0 ? b.trail[b.trail.length - 1].z : 0;
                     return bz - az;
                 });
 
@@ -717,7 +752,8 @@
                         const p1 = sortedPoints[i];
                         const p2 = sortedPoints[j];
 
-                        if (p1.trail.length === 0 || p2.trail.length === 0) continue;
+                        if (p1.trail.length === 0 || p2.trail.length === 0)
+                            continue;
 
                         const dx = p1.x - p2.x;
                         const dy = p1.y - p2.y;
@@ -730,7 +766,10 @@
                             const avgDepth = (pt1.z + pt2.z) / 2;
                             const depthAlpha = (100 - avgDepth) / 200;
                             const distAlpha = (48 - dist3d) / 48;
-                            const alpha = Math.max(0, Math.min(0.28, depthAlpha * distAlpha * 0.55));
+                            const alpha = Math.max(
+                                0,
+                                Math.min(0.28, depthAlpha * distAlpha * 0.55),
+                            );
 
                             ctx.strokeStyle = `rgba(${globeRgb}, ${alpha})`;
                             ctx.beginPath();
@@ -757,7 +796,8 @@
                             Math.max(0.05, Math.min(0.7, depthAlpha)) *
                             ((i + 1) / p.trail.length) *
                             0.3;
-                        const size = p.baseSize * pt.scale * ((i + 1) / p.trail.length);
+                        const size =
+                            p.baseSize * pt.scale * ((i + 1) / p.trail.length);
 
                         ctx.fillStyle = `rgba(${globeRgb}, ${alpha})`;
                         ctx.beginPath();
@@ -823,11 +863,7 @@
                 "  64 bytes: seq=1 t=12ms",
                 "  64 bytes: seq=2 t=14ms",
             ],
-            [
-                "status --location",
-                "  Orán, Salta (AR)",
-                "  Agenda: ACTIVE",
-            ],
+            ["status --location", "  Orán, Salta (AR)", "  Agenda: ACTIVE"],
             [
                 "roadmap --sync",
                 "  [PM] Sprint tasks loaded",
