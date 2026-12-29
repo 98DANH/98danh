@@ -4,7 +4,7 @@
 
 **Desarrollo web, coordinación e implementación de proyectos**
 
-[![Portafolio](https://img.shields.io/badge/Portafolio-98danh.github.io%2F98danh-136CFC?style=flat-square&logo=astro&logoColor=white)](https://98danh.github.io/98danh/)
+[![Portafolio](https://img.shields.io/badge/Portafolio-danyheredia.dev.ar-136CFC?style=flat-square&logo=astro&logoColor=white)](https://danyheredia.dev.ar)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-danh98-152641?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/danh98)
 [![Threads](https://img.shields.io/badge/Threads-98.danh-152641?style=flat-square&logo=threads&logoColor=white)](https://threads.net/98.danh)
 [![Email](https://img.shields.io/badge/Email-98.danh%40gmail.com-136CFC?style=flat-square&logo=gmail&logoColor=white)](mailto:98.danh@gmail.com)
@@ -45,7 +45,7 @@ Mi recorrido abarca trabajos electromecánicos, fabricación, mantenimiento, ser
 
 ## Sobre este repositorio
 
-Código fuente de mi portafolio personal construido con **Astro** y desplegado en **GitHub Pages** mediante GitHub Actions.
+Código fuente de mi portafolio personal construido con **Astro** y desplegado en **Vercel** en [danyheredia.dev.ar](https://danyheredia.dev.ar).
 
 ```bash
 bun install

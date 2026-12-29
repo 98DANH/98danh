@@ -3,8 +3,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-    site: 'https://98danh.github.io',
-    base: '/98danh',
+    site: 'https://danyheredia.dev.ar',
     fonts: [
         {
             provider: fontProviders.google(),
