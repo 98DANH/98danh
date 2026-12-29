@@ -2,16 +2,35 @@
 const { Title, Description } = Astro.props;
 import { Font } from "astro:assets";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? "https://danyheredia.dev.ar");
+const ogImageURL = new URL(`${base}/og-image.jpg`, Astro.site ?? "https://danyheredia.dev.ar");
+const fullTitle = `Dany Heredia | ${Title}`;
 ---
 
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dany Heredia | {Title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={Description} />
     <meta name="author" content="Dany Heredia" />
-    <meta name="keywords" content="Dany Heredia, 98danh, portfolio, desarrollador web, project management" />
+    <meta name="keywords" content="Dany Heredia, 98danh, portfolio, desarrollador web, coordinación de proyectos" />
+    <link rel="canonical" href={canonicalURL.href} />
     <link rel="icon" href={`${base}/favicon.ico`} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={Description} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL.href} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={Description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
 
     <Font cssVariable="--unica" preload />
     <Font cssVariable="--text" preload />
