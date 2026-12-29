@@ -1,46 +1,71 @@
 ---
+import { getCollection, render } from "astro:content";
 import Panel from "./blocks/panels.astro";
+import DetailModal from "./blocks/detail-modal.astro";
+
+const posts = await Promise.all(
+    (await getCollection("blog"))
+        .sort((a, b) => a.data.order - b.data.order)
+        .map(async (entry) => ({
+            entry,
+            rendered: await render(entry),
+        })),
+);
 ---
 
 <Panel id="panel-blog" title="Blog — ~/98danh/notes">
     <div class="blog-list">
-        <article class="blog-post">
-            <div class="blog-post__header">
-                <time class="blog-post__date">27 Jun 2026</time>
-                <span class="blog-post__category">Tutorial</span>
-                <span class="blog-post__read">4 min lectura</span>
-            </div>
-            <h3 class="blog-post__title">Cómo crear animaciones 3D con Canvas</h3>
-            <p class="blog-post__preview">
-                Guía paso a paso para renderizar una esfera 3D interactiva usando HTML Canvas y JavaScript puro, aplicando proyección de perspectiva y rotación por matrices.
-            </p>
-        </article>
-
-        <article class="blog-post">
-            <div class="blog-post__header">
-                <time class="blog-post__date">20 Jun 2026</time>
-                <span class="blog-post__category">DevOps</span>
-                <span class="blog-post__read">3 min lectura</span>
-            </div>
-            <h3 class="blog-post__title">Mi setup de desarrollo con Astro</h3>
-            <p class="blog-post__preview">
-                Por qué elegí Astro para mi portafolio estático y cómo estructuré los componentes modulares manteniendo cero JS innecesario en producción.
-            </p>
-        </article>
-
-        <article class="blog-post">
-            <div class="blog-post__header">
-                <time class="blog-post__date">13 Jun 2026</time>
-                <span class="blog-post__category">Frontend</span>
-                <span class="blog-post__read">3 min lectura</span>
-            </div>
-            <h3 class="blog-post__title">Efecto typewriter en vanilla JS</h3>
-            <p class="blog-post__preview">
-                Implementación de un efecto de escritura terminal y scramble matrix sin dependencias externas, cuidando accesibilidad y rendimiento.
-            </p>
-        </article>
+        {
+            posts.map(({ entry }) => (
+                <article class="blog-post">
+                    <div class="blog-post__header">
+                        <time class="blog-post__date">{entry.data.date}</time>
+                        <span class="blog-post__category">{entry.data.category}</span>
+                        <span class="blog-post__read">{entry.data.readTime}</span>
+                    </div>
+                    <h3 class="blog-post__title">{entry.data.title}</h3>
+                    <p class="blog-post__preview">{entry.data.preview}</p>
+                    <button
+                        type="button"
+                        class="blog-post__read-btn"
+                        data-open-modal="blogModal"
+                        data-item-id={entry.id}
+                    >
+                        Leer nota →
+                    </button>
+                </article>
+            ))
+        }
     </div>
 </Panel>
+
+<DetailModal id="blogModal">
+    {
+        posts.map(({ entry, rendered }) => {
+            const Content = rendered.Content;
+            return (
+                <article
+                    class="blog-article"
+                    data-modal-item={entry.id}
+                    data-modal-title={`${entry.data.title} — ${entry.data.category}`}
+                    hidden
+                >
+                    <header class="blog-article__header">
+                        <div class="blog-post__header">
+                            <time class="blog-post__date">{entry.data.date}</time>
+                            <span class="blog-post__category">{entry.data.category}</span>
+                            <span class="blog-post__read">{entry.data.readTime}</span>
+                        </div>
+                        <h2 class="blog-article__title">{entry.data.title}</h2>
+                    </header>
+                    <div class="blog-article__content">
+                        <Content />
+                    </div>
+                </article>
+            );
+        })
+    }
+</DetailModal>
 
 <style>
     .blog-list {
@@ -106,7 +131,69 @@ import Panel from "./blocks/panels.astro";
         font-family: var(--text);
         font-size: 0.94rem;
         color: var(--secondary-color);
-        margin: 0;
+        margin: 0 0 12px 0;
         line-height: 1.55;
+    }
+
+    .blog-post__read-btn {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--primary-color);
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .blog-post__read-btn:hover {
+        color: var(--text-color);
+    }
+
+    .blog-article__header {
+        padding-bottom: 14px;
+        border-bottom: 1px solid var(--border-subtle);
+        margin-bottom: 16px;
+    }
+
+    .blog-article__title {
+        font-family: var(--font-mono);
+        font-size: 1.35rem;
+        color: var(--title-color);
+        margin: 0;
+    }
+
+    .blog-article__content :global(p),
+    .blog-article__content :global(li) {
+        font-family: var(--text);
+        font-size: 0.94rem;
+        color: var(--secondary-color);
+        line-height: 1.65;
+    }
+
+    .blog-article__content :global(ul),
+    .blog-article__content :global(ol) {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 12px 0;
+        padding-left: 18px;
+    }
+
+    .blog-article__content :global(li) {
+        list-style: disc;
+    }
+
+    .blog-article__content :global(ol li) {
+        list-style: decimal;
+    }
+
+    .blog-article__content :global(code) {
+        font-family: var(--font-mono);
+        font-size: 0.84em;
+        background: var(--surface-subtle);
+        padding: 2px 5px;
+        border-radius: 4px;
     }
 </style>

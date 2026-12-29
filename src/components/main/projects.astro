@@ -1,166 +1,26 @@
 ---
+import { getCollection } from "astro:content";
 import Panel from "./blocks/panels.astro";
+import DetailModal from "./blocks/detail-modal.astro";
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-
-interface ProjectCase {
-    id: string;
-    dimension: string;
-    title: string;
-    subtitle: string;
-    summary: string;
-    image: string;
-    imageAlt: string;
-    imageMode?: "cover" | "logo";
-    relation?: {
-        targetId: string;
-        label: string;
-    };
-    tags: string[];
-    metrics: string;
-    sections: {
-        presentacion: string;
-        contexto: string;
-        participacion: string[];
-        desarrolloTitle: string;
-        desarrollo: string[];
-        desarrolloNota?: string;
-        resultados: string;
-        galeriaNota: string;
-    };
-}
-
-const projects: ProjectCase[] = [
-    {
-        id: "zenta-running",
-        dimension: "Gestión",
-        title: "Zenta Running",
-        subtitle: "Gestión y organización de eventos",
-        summary:
-            "Iniciativa deportiva local en San Ramón de la Nueva Orán, Salta. Participo en la planificación, coordinación operativa y soporte tecnológico de cada edición.",
-        image: `${base}/projects/zenta-running.jpg`,
-        imageAlt: "Trofeos y medallas de Zenta Running",
-        imageMode: "cover",
-        relation: {
-            targetId: "zr-system",
-            label: "Ver plataforma: ZR-System →",
-        },
-        tags: ["Planificación", "Coordinación", "Presupuestos", "Operación"],
-        metrics: "2023: 97 participantes · 2026: 200 inscriptos / 176 asistentes",
-        sections: {
-            presentacion:
-                "Zenta Running es una iniciativa deportiva local de San Ramón de la Nueva Orán, Salta. Formo parte del equipo organizador y participo en la planificación, coordinación y desarrollo de las distintas ediciones del evento.",
-            contexto:
-                "El proyecto busca sostener y hacer crecer una carrera local mediante un equipo con responsabilidades compartidas, resolviendo desde la logística y los costos hasta la experiencia de inscripción y acreditación.",
-            participacion: [
-                "Planificación y seguimiento de actividades.",
-                "Coordinación de personas, equipo y colaboradores.",
-                "Organización de tareas y operaciones del evento.",
-                "Participación en decisiones presupuestarias y comerciales.",
-                "Desarrollo y soporte de herramientas digitales para la gestión.",
-                "Mejora continua de los procesos de inscripción y organización.",
-            ],
-            desarrolloTitle: "Operación y organización",
-            desarrollo: [
-                "Evaluación de recursos, costos y alternativas presupuestarias entre ediciones.",
-                "Organización del calendario de trabajo y coordinación con terceros.",
-                "Digitalización progresiva del flujo de inscripción y administración mediante ZR-System.",
-            ],
-            resultados:
-                "La primera edición (2023) reunió a 97 participantes. Tras una pausa en 2024 por limitaciones presupuestarias, el proyecto se retomó con mejoras organizativas y tecnológicas, alcanzando en 2026 los 200 inscriptos y 176 asistentes.",
-            galeriaNota: "Espacio preparado para fotografías y capturas del evento.",
-        },
-    },
-    {
-        id: "zr-system",
-        dimension: "Tecnología",
-        title: "ZR-System",
-        subtitle: "Desarrollo de una plataforma de gestión",
-        summary:
-            "Plataforma web desarrollada sobre Astro y Cloudflare Workers para resolver inscripciones, pagos con Mercado Pago y operación administrativa de Zenta Running.",
-        image: `${base}/projects/zr-system.jpg`,
-        imageAlt: "Captura de la plataforma web ZR-System para Zenta Running",
-        imageMode: "cover",
-        relation: {
-            targetId: "zenta-running",
-            label: "Creada para: Zenta Running →",
-        },
-        tags: ["Astro", "TypeScript", "Cloudflare Workers", "SQL / SQLite", "Mercado Pago"],
-        metrics: "Producción 2026 · 200 inscriptos gestionados",
-        sections: {
-            presentacion:
-                "ZR-System es una plataforma web desarrollada para cubrir las necesidades digitales y operativas de Zenta Running. Estuve a cargo de su diseño, desarrollo y evolución, trabajando principalmente de manera individual con asistencia de IA en distintas etapas.",
-            contexto:
-                "Nació a partir de los problemas de coordinación e inscripción manual de la primera edición en 2023. Lo que empezó con formularios básicos evolucionó hacia un sistema propio que centraliza inscripciones, pagos y operación.",
-            participacion: [
-                "Relevamiento de necesidades operativas y diseño de la solución.",
-                "Desarrollo completo del frontend, backend serverless y base de datos.",
-                "Integración de pagos, notificaciones, autenticación y almacenamiento de media.",
-                "Soporte técnico y ajustes en vivo durante la operación del evento.",
-            ],
-            desarrolloTitle: "Funcionalidades y arquitectura",
-            desarrollo: [
-                "Sitio web, gestión de contenidos e inscripciones con distancias, talles, productos y promociones.",
-                "Pagos con Mercado Pago API, confirmación automática vía webhooks y actualización de estado.",
-                "Gestión de participantes, asignación de dorsales y herramientas administrativas.",
-                "Registro de arribos y cálculo de resultados, controles de acceso y protección contra tráfico automatizado.",
-                "Stack: Astro, TypeScript, Cloudflare Workers, D1 (SQLite), KV, Google OAuth, Cloudinary, Brevo/Resend y GitLab CI/CD.",
-            ],
-            desarrolloNota:
-                "Nota técnica: el registro de arribos se realiza de forma manual y el sistema procesa y calcula los resultados; el cronometraje automático y reconocimiento de dorsales son objetivos futuros.",
-            resultados:
-                "Utilizada en producción en la edición 2026 de Zenta Running (200 inscriptos y 176 asistentes). Continúa en evolución para ampliar automatizaciones y herramientas administrativas.",
-            galeriaNota: "Espacio preparado para capturas de la plataforma y flujo de inscripción.",
-        },
-    },
-    {
-        id: "deltronik-solutions",
-        dimension: "Iniciativa y operación",
-        title: "Deltronik Solutions",
-        subtitle: "Servicios técnicos y soluciones para negocios",
-        summary:
-            "Iniciativa independiente de servicios técnicos integrales (electricidad, fabricación y mantenimiento), hoy en transición hacia soluciones digitales para negocios.",
-        image: `${base}/projects/deltronik.png`,
-        imageAlt: "Logo de Deltronik Solutions",
-        imageMode: "logo",
-        tags: ["Servicios Técnicos", "Presupuestos", "Clientes", "Digitalización"],
-        metrics: "Actividad independiente desde 2017",
-        sections: {
-            presentacion:
-                "Deltronik Solutions es una iniciativa independiente de servicios técnicos que busca consolidar y hacer visible una actividad desarrollada hasta ahora principalmente por recomendaciones y contactos directos.",
-            contexto:
-                "Surgió del trabajo técnico independiente en electricidad, soldadura, fabricación, mantenimiento y acondicionamiento para particulares y negocios, buscando ahora tender un puente hacia herramientas digitales accesibles.",
-            participacion: [
-                "Relevamiento de necesidades directamente con clientes.",
-                "Elaboración de presupuestos considerando materiales y mano de obra.",
-                "Compra y gestión de materiales, proveedores y colaboradores.",
-                "Ejecución técnica, seguimiento y entrega de trabajos.",
-            ],
-            desarrolloTitle: "Actividad técnica y evolución digital",
-            desarrollo: [
-                "Instalaciones y trabajos eléctricos, tableros, luminarias y sensores.",
-                "Soldadura, fabricación de estructuras metálicas, mantenimiento, reparación y pintura.",
-                "Línea en desarrollo: desarrollo web, comercio electrónico, automatización y asesoramiento digital adaptado a pequeños negocios.",
-            ],
-            desarrolloNota:
-                "Esta línea digital se encuentra en etapa de desarrollo; la experiencia tecnológica comprobable en producción se respalda principalmente en ZR-System.",
-            resultados:
-                "Trayectoria sostenida desde 2017 resolviendo necesidades concretas de clientes, administrando recursos y coordinando trabajos de punta a punta.",
-            galeriaNota: "Espacio preparado para fotografías de trabajos y proyectos.",
-        },
-    },
-];
+const projects = (await getCollection("projects")).sort(
+    (a, b) => a.data.order - b.data.order,
+);
 ---
 
 <Panel id="panel-proyectos" title="Proyectos — ~/98danh/projects">
-    <div class="projects-wrapper" id="projectsWrapper">
-        <!-- Vista Grilla -->
-        <div class="projects-grid" id="projectsGrid">
-            {
-                projects.map((project) => (
-                    <article class="project-card" data-project-card={project.id}>
-                        <div class={`project-card__media ${project.imageMode === "logo" ? "project-card__media--logo" : ""}`}>
+    <div class="projects-grid">
+        {
+            projects.map((entry) => {
+                const project = entry.data;
+                return (
+                    <article class="project-card">
+                        <div
+                            class={`project-card__media ${project.imageMode === "logo" ? "project-card__media--logo" : ""}`}
+                        >
                             <img
-                                src={project.image}
+                                src={`${base}${project.image}`}
                                 alt={project.imageAlt}
                                 class="project-card__img"
                                 loading="lazy"
@@ -170,18 +30,7 @@ const projects: ProjectCase[] = [
 
                         <div class="project-card__content">
                             <h3 class="project-card__title">{project.title}</h3>
-                            <p class="project-card__subtitle">{project.subtitle}</p>
-                            <p class="project-card__desc">{project.summary}</p>
-
-                            {project.relation && (
-                                <button
-                                    type="button"
-                                    class="relation-link"
-                                    data-open-project={project.relation.targetId}
-                                >
-                                    {project.relation.label}
-                                </button>
-                            )}
+                            <p class="project-card__desc">{project.cardSummary}</p>
 
                             <div class="project-card__tags">
                                 {project.tags.map((tag) => (
@@ -190,117 +39,127 @@ const projects: ProjectCase[] = [
                             </div>
 
                             <div class="project-card__footer">
-                                <span class="project-metric">{project.metrics}</span>
                                 <button
                                     type="button"
                                     class="project-open-btn"
-                                    data-open-project={project.id}
+                                    data-open-modal="projectModal"
+                                    data-item-id={entry.id}
                                 >
                                     Ver caso →
                                 </button>
                             </div>
                         </div>
                     </article>
-                ))
-            }
-        </div>
-
-        <!-- Vistas de Detalle -->
-        <div class="projects-details" id="projectsDetails" hidden>
-            <div class="detail-topbar">
-                <button type="button" class="back-btn" id="projectsBackBtn">
-                    ← Volver a proyectos
-                </button>
-            </div>
-
-            {
-                projects.map((project) => (
-                    <article
-                        class="project-detail"
-                        id={`detail-${project.id}`}
-                        hidden
-                    >
-                        <header class="detail-header">
-                            <div class="detail-header__meta">
-                                <span class="project-card__badge">{project.dimension}</span>
-                                {project.relation && (
-                                    <button
-                                        type="button"
-                                        class="relation-link"
-                                        data-open-project={project.relation.targetId}
-                                    >
-                                        {project.relation.label}
-                                    </button>
-                                )}
-                            </div>
-                            <h2 class="detail-header__title">{project.title}</h2>
-                            <p class="detail-header__subtitle">{project.subtitle}</p>
-                            <div class="project-card__tags">
-                                {project.tags.map((tag) => (
-                                    <span class="tag">{tag}</span>
-                                ))}
-                            </div>
-                        </header>
-
-                        <div class="detail-sections">
-                            <section class="detail-block">
-                                <h3>Presentación</h3>
-                                <p>{project.sections.presentacion}</p>
-                            </section>
-
-                            <section class="detail-block">
-                                <h3>Contexto</h3>
-                                <p>{project.sections.contexto}</p>
-                            </section>
-
-                            <section class="detail-block">
-                                <h3>Participación</h3>
-                                <ul>
-                                    {project.sections.participacion.map((item) => (
-                                        <li>{item}</li>
-                                    ))}
-                                </ul>
-                            </section>
-
-                            <section class="detail-block">
-                                <h3>{project.sections.desarrolloTitle}</h3>
-                                <ul>
-                                    {project.sections.desarrollo.map((item) => (
-                                        <li>{item}</li>
-                                    ))}
-                                </ul>
-                                {project.sections.desarrolloNota && (
-                                    <p class="detail-note">{project.sections.desarrolloNota}</p>
-                                )}
-                            </section>
-
-                            <section class="detail-block">
-                                <h3>Resultados</h3>
-                                <p>{project.sections.resultados}</p>
-                            </section>
-
-                            <section class="detail-block detail-block--gallery">
-                                <h3>Galería</h3>
-                                <div class={`detail-gallery ${project.imageMode === "logo" ? "detail-gallery--logo" : ""}`}>
-                                    <img
-                                        src={project.image}
-                                        alt={project.imageAlt}
-                                        loading="lazy"
-                                    />
-                                </div>
-                            </section>
-                        </div>
-                    </article>
-                ))
-            }
-        </div>
+                );
+            })
+        }
     </div>
 </Panel>
+
+<DetailModal id="projectModal">
+    {
+        projects.map((entry) => {
+            const project = entry.data;
+            return (
+                <article
+                    class="project-detail"
+                    data-modal-item={entry.id}
+                    data-modal-title={`${project.title} — ${project.dimension}`}
+                    hidden
+                >
+                    <header class="detail-header">
+                        <div class="detail-header__meta">
+                            <span class="project-card__badge">{project.dimension}</span>
+                            {project.externalUrl && (
+                                <a
+                                    href={project.externalUrl.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="external-link"
+                                >
+                                    {project.externalUrl.label}
+                                </a>
+                            )}
+                            {project.relation && (
+                                <button
+                                    type="button"
+                                    class="relation-link"
+                                    data-open-modal="projectModal"
+                                    data-item-id={project.relation.targetId}
+                                >
+                                    {project.relation.label}
+                                </button>
+                            )}
+                        </div>
+                        <h2 class="detail-header__title">{project.title}</h2>
+                        <p class="detail-header__subtitle">{project.subtitle}</p>
+                        <div class="project-card__tags">
+                            {project.tags.map((tag) => (
+                                <span class="tag">{tag}</span>
+                            ))}
+                        </div>
+                    </header>
+
+                    <div class="detail-sections">
+                        <section class="detail-block">
+                            <h3>Presentación</h3>
+                            <p>{project.sections.presentacion}</p>
+                        </section>
+
+                        <section class="detail-block">
+                            <h3>Contexto</h3>
+                            <p>{project.sections.contexto}</p>
+                        </section>
+
+                        <section class="detail-block">
+                            <h3>Participación</h3>
+                            <ul>
+                                {project.sections.participacion.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                        </section>
+
+                        <section class="detail-block">
+                            <h3>{project.sections.desarrolloTitle}</h3>
+                            <ul>
+                                {project.sections.desarrollo.map((item) => (
+                                    <li>{item}</li>
+                                ))}
+                            </ul>
+                            {project.sections.desarrolloNota && (
+                                <p class="detail-note">{project.sections.desarrolloNota}</p>
+                            )}
+                        </section>
+
+                        <section class="detail-block">
+                            <h3>Resultados</h3>
+                            <p>{project.sections.resultados}</p>
+                        </section>
+
+                        <section class="detail-block">
+                            <h3>Galería</h3>
+                            <div
+                                class={`detail-gallery ${project.imageMode === "logo" ? "detail-gallery--logo" : ""}`}
+                            >
+                                <img
+                                    src={`${base}${project.image}`}
+                                    alt={project.imageAlt}
+                                    loading="lazy"
+                                />
+                            </div>
+                        </section>
+                    </div>
+                </article>
+            );
+        })
+    }
+</DetailModal>
 
 <style>
     .projects-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 18px;
     }
 
@@ -325,7 +184,7 @@ const projects: ProjectCase[] = [
 
     .project-card__media {
         position: relative;
-        height: 156px;
+        height: 150px;
         overflow: hidden;
         background: var(--surface-color);
         border-bottom: 1px solid var(--border-subtle);
@@ -348,9 +207,6 @@ const projects: ProjectCase[] = [
     }
 
     .project-card__badge {
-        position: relative;
-        z-index: 1;
-        align-self: flex-start;
         font-family: var(--font-mono);
         font-size: 0.68rem;
         font-weight: 600;
@@ -365,6 +221,7 @@ const projects: ProjectCase[] = [
         position: absolute;
         top: 10px;
         left: 10px;
+        z-index: 1;
     }
 
     .project-card__content {
@@ -378,41 +235,16 @@ const projects: ProjectCase[] = [
         font-family: var(--font-mono);
         font-size: 1.05rem;
         color: var(--title-color);
-        margin: 0 0 2px 0;
-    }
-
-    .project-card__subtitle {
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--primary-color);
-        margin: 0 0 10px 0;
+        margin: 0 0 8px 0;
     }
 
     .project-card__desc {
         font-family: var(--text);
-        font-size: 0.9rem;
+        font-size: 0.88rem;
         color: var(--secondary-color);
-        margin: 0 0 12px 0;
-        line-height: 1.55;
+        margin: 0 0 14px 0;
+        line-height: 1.5;
         flex: 1;
-    }
-
-    .relation-link {
-        align-self: flex-start;
-        background: none;
-        border: none;
-        padding: 0;
-        margin: 0 0 12px 0;
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--primary-color);
-        cursor: pointer;
-        text-decoration: underline;
-        text-underline-offset: 3px;
-    }
-
-    .relation-link:hover {
-        color: var(--text-color);
     }
 
     .project-card__tags {
@@ -434,17 +266,9 @@ const projects: ProjectCase[] = [
 
     .project-card__footer {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
+        justify-content: flex-end;
         padding-top: 12px;
         border-top: 1px solid var(--border-subtle);
-    }
-
-    .project-metric {
-        font-family: var(--font-mono);
-        font-size: 0.68rem;
-        color: var(--muted-color);
     }
 
     .project-open-btn {
@@ -454,37 +278,14 @@ const projects: ProjectCase[] = [
         color: var(--palette-light-blue);
         background: var(--primary-color);
         border: 1px solid var(--primary-color);
-        padding: 6px 12px;
-        border-radius: 5px;
+        padding: 7px 14px;
+        border-radius: 6px;
         cursor: pointer;
-        white-space: nowrap;
         transition: background 0.2s ease;
     }
 
     .project-open-btn:hover {
         background: #0e5ad9;
-    }
-
-    /* Detail view */
-    .detail-topbar {
-        margin-bottom: 16px;
-    }
-
-    .back-btn {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        color: var(--text-color);
-        background: var(--surface-subtle);
-        border: 1px solid var(--border-subtle);
-        padding: 7px 12px;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .back-btn:hover {
-        border-color: var(--primary-color);
-        background: var(--surface-subtle-hover);
     }
 
     .detail-header {
@@ -501,8 +302,36 @@ const projects: ProjectCase[] = [
         margin-bottom: 10px;
     }
 
-    .detail-header__meta .relation-link {
-        margin: 0;
+    .external-link {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--palette-light-blue);
+        background: var(--primary-color);
+        padding: 3px 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: background 0.2s ease;
+    }
+
+    .external-link:hover {
+        background: #0e5ad9;
+    }
+
+    .relation-link {
+        background: none;
+        border: none;
+        padding: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--primary-color);
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .relation-link:hover {
+        color: var(--text-color);
     }
 
     .detail-header__title {
@@ -521,7 +350,7 @@ const projects: ProjectCase[] = [
 
     .detail-sections {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
         gap: 14px;
     }
 
@@ -599,41 +428,3 @@ const projects: ProjectCase[] = [
         max-height: 160px;
     }
 </style>
-
-<script>
-    const projectsGrid = document.getElementById("projectsGrid");
-    const projectsDetails = document.getElementById("projectsDetails");
-    const projectsBackBtn = document.getElementById("projectsBackBtn");
-    const detailArticles = document.querySelectorAll(".project-detail");
-
-    const showProjectDetail = (id: string) => {
-        if (!projectsGrid || !projectsDetails) return;
-        projectsGrid.hidden = true;
-        projectsDetails.hidden = false;
-
-        detailArticles.forEach((el) => {
-            (el as HTMLElement).hidden = el.id !== `detail-${id}`;
-        });
-
-        const panelBody = projectsDetails.closest(".panel-body");
-        if (panelBody) panelBody.scrollTop = 0;
-    };
-
-    const showProjectsGrid = () => {
-        if (!projectsGrid || !projectsDetails) return;
-        projectsDetails.hidden = true;
-        projectsGrid.hidden = false;
-        detailArticles.forEach((el) => {
-            (el as HTMLElement).hidden = true;
-        });
-    };
-
-    document.querySelectorAll("[data-open-project]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const id = btn.getAttribute("data-open-project");
-            if (id) showProjectDetail(id);
-        });
-    });
-
-    projectsBackBtn?.addEventListener("click", showProjectsGrid);
-</script>

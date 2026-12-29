@@ -6,10 +6,8 @@
         <div class="hero-text">
             <div class="hero-status">
                 <span class="status-dot" aria-hidden="true"></span>
-                <span class="status-text">
-                    Tecnología, proyectos y soluciones digitales.
-                </span>
                 <span class="status-handle">@98danh</span>
+                <span class="status-text">Tecnología, proyectos y soluciones digitales.</span>
             </div>
             <h2
                 data-value="Hola, Soy Danh"
@@ -61,11 +59,11 @@
     .hero-index {
         width: 100%;
         max-width: 1400px;
-        min-height: calc(100dvh - 110px);
+        min-height: 100dvh;
         margin: 0 auto;
-        padding: 1.5rem 1.25rem 5rem;
+        padding: 1.25rem 1.25rem calc(104px + env(safe-area-inset-bottom, 0px));
         display: flex;
-        justify-content: center;
+        justify-content: flex-start;
         align-items: center;
         flex-direction: column;
         position: relative;
@@ -75,7 +73,7 @@
         display: flex;
         flex-direction: column-reverse;
         align-items: center;
-        gap: 1.5rem;
+        gap: 1rem;
         width: 100%;
         opacity: 0;
         transform: translateY(8px);
@@ -101,33 +99,36 @@
     .hero-status {
         display: inline-flex;
         align-items: center;
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 8px;
+        gap: 7px;
         padding: 5px 12px;
-        margin-bottom: 1rem;
+        margin-bottom: 0.9rem;
         border-radius: 999px;
         background: var(--surface-color);
         border: 1px solid var(--border-subtle);
         font-family: var(--font-mono);
-        font-size: 0.72rem;
+        font-size: clamp(0.58rem, 2.6vw, 0.72rem);
         color: var(--secondary-color);
-        letter-spacing: 0.02em;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        max-width: 100%;
     }
 
     .status-dot {
         width: 8px;
         height: 8px;
+        flex-shrink: 0;
         border-radius: 50%;
         background: var(--palette-green);
         border: 1px solid var(--border-subtle);
     }
 
     .status-handle {
-        color: var(--primary-color);
-        font-weight: 600;
-        border-left: 1px solid var(--border-subtle);
-        padding-left: 8px;
+        display: none;
+    }
+
+    .status-text {
+        line-height: 1.2;
     }
 
     @keyframes pulse-dot {
@@ -200,8 +201,8 @@
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 10px;
-        margin-top: 1.5rem;
+        gap: 8px;
+        margin-top: 1.25rem;
         opacity: 0;
         transform: translateY(6px);
         transition:
@@ -218,13 +219,13 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        padding: 9px 16px;
+        padding: 8px 14px;
         border-radius: 6px;
         border: 1px solid var(--border-accent);
         background: var(--surface-subtle);
         color: var(--text-color);
         font-family: var(--font-mono);
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         cursor: pointer;
         transition:
             background 0.2s ease,
@@ -261,7 +262,7 @@
     .globe-container {
         position: relative;
         width: 100%;
-        max-width: 340px;
+        max-width: 220px;
         aspect-ratio: 1 / 1;
         display: flex;
         justify-content: center;
@@ -357,7 +358,14 @@
     /* Tablet & Desktop */
     @media (min-width: 768px) {
         .hero-index {
+            min-height: calc(100dvh - 110px);
+            justify-content: center;
             padding: 2rem 2.5rem 6rem;
+        }
+
+        .hero-status {
+            font-size: 0.72rem;
+            justify-content: flex-start;
         }
 
         .hero-content {
