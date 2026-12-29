@@ -1,56 +1,53 @@
 <div align="center">
 
-# Daniel Alejandro Heredia
+# Dany Heredia
 
-**Desarrollador Full-Stack · Líder de Proyectos · Técnico Electromecánico**
+**Desarrollo web, coordinación e implementación de proyectos**
 
-*San Ramón de la Nueva Orán, Salta, Argentina*
-
-[![Portfolio](https://img.shields.io/badge/Portafolio-98danh.github.io-orange?style=flat-square&logo=astro)](https://98danh.github.io)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-danh98-0077B5?style=flat-square&logo=linkedin)](https://linkedin.com/in/danh98)
-[![Email](https://img.shields.io/badge/Email-98.danh@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:98.danh@gmail.com)
-
-</div>
-
----
-
-Combino desarrollo de software con ejecución en campo. Construyo productos reales de principio a fin — desde la arquitectura del sistema hasta la negociación con proveedores y la entrega final.
-
----
-
-## Lo que construyo
-
-**[zentas.run](https://zentas.run)** — Plataforma de gestión de eventos deportivos que desarrollé y opero como Director de Proyecto. Inscripciones online, pasarela de pagos integrada, logística para ~200 participantes por evento.
-
----
-
-## Stack
-
-```
-Astro · HTML · CSS · JavaScript · C · Arduino · Linux · Bash · AutoCAD
-```
-
----
-
-## Background
-
-- 🏗️ **Proyectos técnicos** — Instalaciones eléctricas, estructuras metálicas, automatización de portones
-- 🎽 **Gestión de eventos** — Coordinación con municipios, sponsors y proveedores
-- 🐧 **Linux** — 10 años de uso continuo, administración de sistemas
-- 📖 **Formación** — Técnico Electromecánico · Biomedicina (UFIDET) · Autodidacta en software
-
----
-
-## En este repositorio
-
-Este portafolio es mi carta de presentación. Construido con **Astro**, diseñado desde cero, sin templates.
-
-> *"Hago las cosas, no solo las planeo."*
-
----
-
-<div align="center">
-
-[![Blog](https://img.shields.io/badge/Blog-dan98.netlify.app-black?style=flat-square)](https://dan98.netlify.app)
+[![Portafolio](https://img.shields.io/badge/Portafolio-98danh.github.io%2F98danh-136CFC?style=flat-square&logo=astro&logoColor=white)](https://98danh.github.io/98danh/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-danh98-152641?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/danh98)
+[![Threads](https://img.shields.io/badge/Threads-98.danh-152641?style=flat-square&logo=threads&logoColor=white)](https://threads.net/98.danh)
+[![Email](https://img.shields.io/badge/Email-98.danh%40gmail.com-136CFC?style=flat-square&logo=gmail&logoColor=white)](mailto:98.danh@gmail.com)
 
 </div>
+
+---
+
+Soy un profesional multidisciplinario con formación técnica y experiencia en desarrollo de soluciones digitales y coordinación de proyectos. Me involucro en distintas etapas: comprender necesidades, evaluar alternativas, organizar recursos e implementar soluciones, siempre desde una mirada práctica para resolver problemas.
+
+Mi recorrido abarca trabajos electromecánicos, fabricación, mantenimiento, servicios independientes, desarrollo web y organización de eventos. Actualmente busco orientar mi carrera hacia la tecnología y la implementación de proyectos digitales.
+
+---
+
+## Proyectos destacados
+
+- **ZR-System** *(Tecnología)* — Plataforma web desarrollada con **Astro**, **TypeScript** y **Cloudflare Workers** (`D1` SQLite, `KV`) para gestionar inscripciones, pagos con **Mercado Pago API** (webhooks), asignación de dorsales y procesamiento de resultados de Zenta Running.
+- **Zenta Running** *(Gestión)* — Participación en el equipo organizador de este evento deportivo: planificación, coordinación operativa, presupuestos y soporte tecnológico (2023: 97 participantes · 2026: 200 inscriptos / 176 asistentes).
+- **Deltronik Solutions** *(Iniciativa y operación)* — Actividad técnica independiente desde 2017 (electricidad, fabricación, mantenimiento, presupuestos y trato con clientes), hoy en transición hacia soluciones digitales para negocios.
+
+---
+
+## Herramientas y práctica
+
+- **Web & Cloud:** Astro · JavaScript / TypeScript · Cloudflare Workers · SQL / SQLite · Git & CI/CD
+- **Integraciones:** Mercado Pago API · Google OAuth · Webhooks & APIs REST
+- **Gestión & Operación:** Planificación & Alcance · Presupuestos · Scrum / Kanban · Proveedores & Clientes
+
+---
+
+## Formación
+
+- **Google Project Management** *(Coursera)* — Especialización completa (7 cursos)
+- **Marketing Digital y Comercio Electrónico** *(Fundación Construyamos)*
+- **Técnico Electromecánico** *(Escuela Técnica N.º 3134 · 2017)*
+
+---
+
+## Sobre este repositorio
+
+Código fuente de mi portafolio personal construido con **Astro** y desplegado en **GitHub Pages** mediante GitHub Actions.
+
+```bash
+bun install
+bun run dev
+```
